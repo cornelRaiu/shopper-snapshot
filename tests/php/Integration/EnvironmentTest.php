@@ -1,6 +1,6 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
 use WP_UnitTestCase;

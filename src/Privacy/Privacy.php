@@ -1,16 +1,16 @@
 <?php
 
-namespace CustomerLens\Privacy;
+namespace ShopperSnapshot\Privacy;
 
-use CustomerLens\Db;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\EmailNormalizer;
-use CustomerLens\Identity\Identities;
-use CustomerLens\Identity\PhoneNormalizer;
-use CustomerLens\Install\Schema;
-use CustomerLens\Settings;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Db;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\EmailNormalizer;
+use ShopperSnapshot\Identity\Identities;
+use ShopperSnapshot\Identity\PhoneNormalizer;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Settings;
+use ShopperSnapshot\Signals\Signals;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Privacy {
 
-	public const KEY = 'customer-lens';
+	public const KEY = 'shopper-snapshot';
 
 	public static function add_hooks(): void {
 		add_filter( 'wp_privacy_personal_data_exporters', [ self::class, 'register_exporter' ] );
@@ -33,7 +33,7 @@ final class Privacy {
 	public static function register_exporter( $exporters ): array {
 		$exporters              = (array) $exporters;
 		$exporters[ self::KEY ] = [
-			'exporter_friendly_name' => __( 'Customer Lens', 'customer-lens' ),
+			'exporter_friendly_name' => __( 'Shopper Snapshot', 'shopper-snapshot' ),
 			'callback'               => [ self::class, 'export' ],
 		];
 
@@ -43,7 +43,7 @@ final class Privacy {
 	public static function register_eraser( $erasers ): array {
 		$erasers              = (array) $erasers;
 		$erasers[ self::KEY ] = [
-			'eraser_friendly_name' => __( 'Customer Lens', 'customer-lens' ),
+			'eraser_friendly_name' => __( 'Shopper Snapshot', 'shopper-snapshot' ),
 			'callback'             => [ self::class, 'erase' ],
 		];
 
@@ -92,7 +92,7 @@ final class Privacy {
 
 			$fields = [
 				[
-					'name'  => __( 'Customer number', 'customer-lens' ),
+					'name'  => __( 'Customer number', 'shopper-snapshot' ),
 					'value' => $customer_id,
 				],
 			];
@@ -104,14 +104,14 @@ final class Privacy {
 			}
 			if ( Customers::FLAG_NONE !== (int) $customer->flag_status ) {
 				$fields[] = [
-					'name'  => __( 'Flag', 'customer-lens' ),
-					'value' => trim( ( Customers::FLAG_WATCH === (int) $customer->flag_status ? __( 'Watch', 'customer-lens' ) : __( 'Trusted', 'customer-lens' ) ) . ' ' . (string) $customer->flag_reason ),
+					'name'  => __( 'Flag', 'shopper-snapshot' ),
+					'value' => trim( ( Customers::FLAG_WATCH === (int) $customer->flag_status ? __( 'Watch', 'shopper-snapshot' ) : __( 'Trusted', 'shopper-snapshot' ) ) . ' ' . (string) $customer->flag_reason ),
 				];
 			}
 
 			$data[] = [
 				'group_id'    => self::KEY,
-				'group_label' => __( 'Customer Lens', 'customer-lens' ),
+				'group_label' => __( 'Shopper Snapshot', 'shopper-snapshot' ),
 				'item_id'     => 'customer-' . $customer_id,
 				'data'        => $fields,
 			];
@@ -119,8 +119,8 @@ final class Privacy {
 			foreach ( Events::of_customer( $customer_id, self::exported_events(), 500 ) as $event ) {
 				$data[] = [
 					'group_id'    => self::KEY . '-events',
-					'group_label' => __( 'Customer Lens history', 'customer-lens' ),
-					'item_id'     => 'customer-lens-event-' . $event->id,
+					'group_label' => __( 'Shopper Snapshot history', 'shopper-snapshot' ),
+					'item_id'     => 'shopper-snapshot-event-' . $event->id,
 					'data'        => self::event_fields( $event ),
 				];
 			}
@@ -194,14 +194,14 @@ final class Privacy {
 	public static function policy_text(): string {
 		return sprintf(
 			/* translators: %s: number of months. */
-			__( 'When you place an order, we keep a record of your earlier orders with us, matched by your email address, phone number and delivery address, together with their refunds, cancellations, failed payments and refused deliveries. Our staff use this record, only within our own systems, to prepare and confirm orders and to prevent fraud and repeatedly refused cash-on-delivery parcels. This is our legitimate interest under article 6(1)(f) of the GDPR. We keep these records for %s months and do not share them with anyone. You can ask us for a copy of this data, or for its erasure, at any time.', 'customer-lens' ),
+			__( 'When you place an order, we keep a record of your earlier orders with us, matched by your email address, phone number and delivery address, together with their refunds, cancellations, failed payments and refused deliveries. Our staff use this record, only within our own systems, to prepare and confirm orders and to prevent fraud and repeatedly refused cash-on-delivery parcels. This is our legitimate interest under article 6(1)(f) of the GDPR. We keep these records for %s months and do not share them with anyone. You can ask us for a copy of this data, or for its erasure, at any time.', 'shopper-snapshot' ),
 			number_format_i18n( (int) Settings::get( 'retention_months' ) )
 		);
 	}
 
 	public static function suggest_policy_text(): void {
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
-			wp_add_privacy_policy_content( __( 'Customer Lens', 'customer-lens' ), wpautop( esc_html( self::policy_text() ) ) );
+			wp_add_privacy_policy_content( __( 'Shopper Snapshot', 'shopper-snapshot' ), wpautop( esc_html( self::policy_text() ) ) );
 		}
 	}
 
@@ -223,30 +223,30 @@ final class Privacy {
 	private static function event_fields( object $event ): array {
 		$fields = [
 			[
-				'name'  => __( 'Event', 'customer-lens' ),
+				'name'  => __( 'Event', 'shopper-snapshot' ),
 				'value' => $event->type,
 			],
 			[
-				'name'  => __( 'Date', 'customer-lens' ),
+				'name'  => __( 'Date', 'shopper-snapshot' ),
 				'value' => get_date_from_gmt( $event->created_at ),
 			],
 		];
 
 		if ( $event->order_id ) {
 			$fields[] = [
-				'name'  => __( 'Order', 'customer-lens' ),
+				'name'  => __( 'Order', 'shopper-snapshot' ),
 				'value' => (int) $event->order_id,
 			];
 		}
 		if ( null !== $event->amount ) {
 			$fields[] = [
-				'name'  => __( 'Amount', 'customer-lens' ),
+				'name'  => __( 'Amount', 'shopper-snapshot' ),
 				'value' => $event->amount . ' ' . $event->currency,
 			];
 		}
 		if ( isset( $event->payload['text'] ) ) {
 			$fields[] = [
-				'name'  => __( 'Note', 'customer-lens' ),
+				'name'  => __( 'Note', 'shopper-snapshot' ),
 				'value' => $event->payload['text'],
 			];
 		}
@@ -261,9 +261,9 @@ final class Privacy {
 
 	private static function kind_label( string $kind ): string {
 		if ( Identities::EMAIL === $kind ) {
-			return __( 'Email', 'customer-lens' );
+			return __( 'Email', 'shopper-snapshot' );
 		}
 
-		return Identities::PHONE === $kind ? __( 'Phone', 'customer-lens' ) : __( 'Address', 'customer-lens' );
+		return Identities::PHONE === $kind ? __( 'Phone', 'shopper-snapshot' ) : __( 'Address', 'shopper-snapshot' );
 	}
 }

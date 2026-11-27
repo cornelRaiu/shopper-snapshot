@@ -1,13 +1,13 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\Identities;
-use CustomerLens\Identity\Merger;
-use CustomerLens\Identity\Resolver;
-use CustomerLens\Orders\OrderLinks;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\Identities;
+use ShopperSnapshot\Identity\Merger;
+use ShopperSnapshot\Identity\Resolver;
+use ShopperSnapshot\Orders\OrderLinks;
 use WC_Order;
 
 final class ResolverTest extends TestCase {
@@ -123,7 +123,7 @@ final class ResolverTest extends TestCase {
 		$order->save();
 
 		$this->assertSame( $this->customer_of( $other ), $this->customer_of( $order ) );
-		$this->assertSame( 0, \CustomerLens\Signals\Signals::get( $wrong )['refunds_count'] );
+		$this->assertSame( 0, \ShopperSnapshot\Signals\Signals::get( $wrong )['refunds_count'] );
 		$this->assertSame( 1, $this->signals_of( $order )['refunds_count'] );
 	}
 

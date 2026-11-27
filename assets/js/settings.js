@@ -1,5 +1,5 @@
 /**
- * Customer Lens settings: the Copy buttons next to the privacy policy texts.
+ * Shopper Snapshot settings: the Copy buttons next to the privacy policy texts.
  */
 ( function () {
 	'use strict';

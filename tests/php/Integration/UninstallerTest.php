@@ -1,10 +1,10 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Install\Schema;
-use CustomerLens\Install\Uninstaller;
-use CustomerLens\Settings;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Install\Uninstaller;
+use ShopperSnapshot\Settings;
 use WP_UnitTestCase;
 
 final class UninstallerTest extends WP_UnitTestCase {

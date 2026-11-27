@@ -1,12 +1,12 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Actions;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\Identities;
-use CustomerLens\Privacy\Privacy;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\Identities;
+use ShopperSnapshot\Privacy\Privacy;
 
 final class PrivacyTest extends TestCase {
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Install\Schema;
-use CustomerLens\Plugin;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Plugin;
 use WP_UnitTestCase;
 
 final class SchemaTest extends WP_UnitTestCase {

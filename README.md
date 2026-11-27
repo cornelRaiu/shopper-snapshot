@@ -1,4 +1,4 @@
-# Customer Lens
+# Shopper Snapshot
 
 WordPress plugin that shows a WooCommerce customer's previous orders and risk signals on the order screen: refunds, cancellations, failed payments and refused cash-on-delivery parcels, matched by email, phone and address so guest orders count too.
 
@@ -12,11 +12,11 @@ The WordPress.org readme is [readme.txt](readme.txt).
 - **Identity** (`src/Identity/`): `EmailNormalizer` (Gmail dots and +tags ignored), `PhoneNormalizer` (E.164 with libphonenumber, the order's billing country as the default region), `AddressNormalizer` (`street|number|city|postcode`, without diacritics). `Resolver` attaches an order to a customer by account, email, phone, then address; conflicts go to the stronger match and record a merge proposal. A phone or email used with three or more names in 12 months is marked shared and stops matching. An address alone never links. `Merger` merges two customers and undoes it within 30 days.
 - **Order sync** (`src/Orders/OrderSync.php`): links orders on save (new, billing changed, submitted from draft), keeps a status/total/date snapshot in `mwtcl_order_customers`, and records refunds (one per refund object), failed payments, cancellations, trash and deletion. Reads orders through the WooCommerce CRUD API only.
 - **Signals** (`src/Signals/`): `Signals::rebuild()` recomputes one customer's row from the snapshot and the events, in two queries. `Badges` turns counts into labels and levels from the store's thresholds.
-- **Screens** (`src/Admin/`, `templates/panel.php`, `assets/`): the order-screen panel is server-rendered and refreshed through REST routes under `customer-lens/v1` (`src/Rest/Routes.php`); vanilla JS, no build step. The orders list column costs one query per page (`OrderLinks::summaries()`), and its filter joins the plugin's tables. Settings live under the Customer Lens menu.
+- **Screens** (`src/Admin/`, `templates/panel.php`, `assets/`): the order-screen panel is server-rendered and refreshed through REST routes under `shopper-snapshot/v1` (`src/Rest/Routes.php`); vanilla JS, no build step. The orders list column costs one query per page (`OrderLinks::summaries()`), and its filter joins the plugin's tables. Settings live under the Shopper Snapshot menu.
 - **Import** (`src/Import/Importer.php`): indexes existing orders newest first, 200 per Action Scheduler batch, with an inclusive date cursor; every step is idempotent, so batches can repeat or stop halfway.
 - **Nightly** (`src/Maintenance/Maintenance.php`): expires flags, deletes events past the retention setting (notes stay), re-checks orders changed in the last day, removes customers left with no orders.
 - **Privacy** (`src/Privacy/Privacy.php`): personal data exporter and eraser, and the privacy policy text.
-- **WP-CLI** (`src/Cli/Command.php`): `wp customer-lens import|status|rebuild|erase`.
+- **WP-CLI** (`src/Cli/Command.php`): `wp shopper-snapshot import|status|rebuild|erase`.
 
 ### Filters
 
@@ -37,7 +37,7 @@ The WordPress.org readme is [readme.txt](readme.txt).
 composer install
 ```
 
-`composer install` also runs [Strauss](https://github.com/BrianHenryIE/strauss), which copies libphonenumber into `vendor-prefixed/` under the `CustomerLens\Vendor\` namespace, so it cannot clash with another plugin's copy. Always use the prefixed names; `composer check:names` fails on an unprefixed `libphonenumber\`.
+`composer install` also runs [Strauss](https://github.com/BrianHenryIE/strauss), which copies libphonenumber into `vendor-prefixed/` under the `ShopperSnapshot\Vendor\` namespace, so it cannot clash with another plugin's copy. Always use the prefixed names; `composer check:names` fails on an unprefixed `libphonenumber\`.
 
 The integration tests run against a real WooCommerce, downloaded into `tests/php/plugins/`:
 
@@ -81,13 +81,13 @@ CI runs them on PHP 8.1 with WordPress 6.4 and WooCommerce 8.2, and on PHP 8.4 w
 `bin/demo-data.php` fills a store with made-up customers and orders. Use a separate, throwaway site:
 
 ```bash
-CUSTOMER_LENS_DEMO=1 wp eval-file bin/demo-data.php
+SHOPPER_SNAPSHOT_DEMO=1 wp eval-file bin/demo-data.php
 ```
 
 Then, with Node 20 and `npm install`:
 
 ```bash
-WP_BASE_URL=https://customer-lens-demo.test WP_CLI="wp --path=/path/to/demo" npm run screenshots
+WP_BASE_URL=https://shopper-snapshot-demo.test WP_CLI="wp --path=/path/to/demo" npm run screenshots
 npm run assets
 ```
 
@@ -99,9 +99,9 @@ npm run assets
 bin/build-zip.sh
 ```
 
-builds `dist/customer-lens/` and `dist/customer-lens.zip`: the plugin without development files, with `vendor-prefixed/` and a classmap autoloader. Run Plugin Check on the folder before uploading.
+builds `dist/shopper-snapshot/` and `dist/shopper-snapshot.zip`: the plugin without development files, with `vendor-prefixed/` and a classmap autoloader. Run Plugin Check on the folder before uploading.
 
-Translations: regenerate `languages/customer-lens.pot` with `wp i18n make-pot . languages/customer-lens.pot --exclude=vendor,vendor-prefixed,tests,dist,docs,node_modules,bin`. Romanian ships in `languages/` and loads only when WordPress has no language pack; once the plugin is on WordPress.org, import `customer-lens-ro_RO.po` into translate.wordpress.org.
+Translations: regenerate `languages/shopper-snapshot.pot` with `wp i18n make-pot . languages/shopper-snapshot.pot --exclude=vendor,vendor-prefixed,tests,dist,docs,node_modules,bin`. Romanian ships in `languages/` and loads only when WordPress has no language pack; once the plugin is on WordPress.org, import `shopper-snapshot-ro_RO.po` into translate.wordpress.org.
 
 ## License
 

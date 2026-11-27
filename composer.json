@@ -1,5 +1,5 @@
 {
-    "name": "cornelraiu/customer-lens",
+    "name": "cornelraiu/shopper-snapshot",
     "description": "WordPress plugin: customer history and risk signals on the WooCommerce order screen.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
@@ -29,12 +29,12 @@
     },
     "autoload": {
         "psr-4": {
-            "CustomerLens\\": "src/"
+            "ShopperSnapshot\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "CustomerLens\\Tests\\": "tests/php/"
+            "ShopperSnapshot\\Tests\\": "tests/php/"
         }
     },
     "config": {
@@ -51,8 +51,8 @@
     "extra": {
         "strauss": {
             "target_directory": "vendor-prefixed",
-            "namespace_prefix": "CustomerLens\\Vendor\\",
-            "classmap_prefix": "CustomerLens_Vendor_",
+            "namespace_prefix": "ShopperSnapshot\\Vendor\\",
+            "classmap_prefix": "ShopperSnapshot_Vendor_",
             "constant_prefix": "MWTCL_VENDOR_",
             "packages": [
                 "giggsey/libphonenumber-for-php-lite"

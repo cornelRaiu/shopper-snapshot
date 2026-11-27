@@ -1,12 +1,12 @@
 <?php
 
-namespace CustomerLens\Rest;
+namespace ShopperSnapshot\Rest;
 
-use CustomerLens\Actions;
-use CustomerLens\Admin\Panel;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Plugin;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Admin\Panel;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Plugin;
 use WC_Order;
 use WP_Error;
 use WP_REST_Request;
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Routes {
 
-	public const NAMESPACE = 'customer-lens/v1';
+	public const NAMESPACE = 'shopper-snapshot/v1';
 
 	public static function add_hooks(): void {
 		add_action( 'rest_api_init', [ self::class, 'register' ] );
@@ -119,7 +119,7 @@ final class Routes {
 	public static function mark_refused( WP_REST_Request $request ) {
 		$order = self::order( $request );
 		if ( $order instanceof WC_Order && ! Actions::mark_refused( $order, get_current_user_id() ) ) {
-			return self::error( __( 'This order has no customer to count it for yet.', 'customer-lens' ) );
+			return self::error( __( 'This order has no customer to count it for yet.', 'shopper-snapshot' ) );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -137,7 +137,7 @@ final class Routes {
 	public static function flag( WP_REST_Request $request ) {
 		$order = self::order( $request );
 		if ( $order instanceof WC_Order && ! Actions::flag( (int) $request['customer'], (int) $request['status'], (string) $request['reason'], (int) $request['expires'], get_current_user_id() ) ) {
-			return self::error( __( 'That customer does not exist.', 'customer-lens' ) );
+			return self::error( __( 'That customer does not exist.', 'shopper-snapshot' ) );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -155,7 +155,7 @@ final class Routes {
 	public static function add_note( WP_REST_Request $request ) {
 		$order = self::order( $request );
 		if ( $order instanceof WC_Order && ! Actions::add_note( (int) $request['customer'], (string) $request['text'], get_current_user_id(), $order->get_id() ) ) {
-			return self::error( __( 'Write the note first.', 'customer-lens' ) );
+			return self::error( __( 'Write the note first.', 'shopper-snapshot' ) );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -164,7 +164,7 @@ final class Routes {
 	public static function delete_note( WP_REST_Request $request ) {
 		$order = self::order( $request );
 		if ( $order instanceof WC_Order && ! Actions::delete_note( (int) $request['event'], get_current_user_id() ) ) {
-			return self::error( __( 'Only the author of a note or an administrator can delete it.', 'customer-lens' ), 403 );
+			return self::error( __( 'Only the author of a note or an administrator can delete it.', 'shopper-snapshot' ), 403 );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -173,7 +173,7 @@ final class Routes {
 	public static function merge( WP_REST_Request $request ) {
 		$order = self::order( $request );
 		if ( $order instanceof WC_Order && ! Actions::merge( (int) $request['customer'], (int) $request['other'], get_current_user_id() ) ) {
-			return self::error( __( 'Those customers cannot be merged.', 'customer-lens' ) );
+			return self::error( __( 'Those customers cannot be merged.', 'shopper-snapshot' ) );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -192,7 +192,7 @@ final class Routes {
 		$order = self::order( $request );
 		$event = Events::get( (int) $request['event'] );
 		if ( $order instanceof WC_Order && ( ! $event || ! Actions::unmerge( (int) $event->id, get_current_user_id() ) ) ) {
-			return self::error( __( 'That merge can no longer be undone.', 'customer-lens' ) );
+			return self::error( __( 'That merge can no longer be undone.', 'shopper-snapshot' ) );
 		}
 
 		return $order instanceof WC_Order ? self::html( $order ) : $order;
@@ -216,7 +216,7 @@ final class Routes {
 	private static function order( WP_REST_Request $request ) {
 		$order = wc_get_order( (int) $request['order'] );
 
-		return $order instanceof WC_Order && 'shop_order' === $order->get_type() ? $order : self::error( __( 'That order does not exist.', 'customer-lens' ), 404 );
+		return $order instanceof WC_Order && 'shop_order' === $order->get_type() ? $order : self::error( __( 'That order does not exist.', 'shopper-snapshot' ), 404 );
 	}
 
 	private static function html( WC_Order $order, string $status = '', int $page = 1 ): WP_REST_Response {
@@ -224,6 +224,6 @@ final class Routes {
 	}
 
 	private static function error( string $message, int $status = 400 ): WP_Error {
-		return new WP_Error( 'customer_lens_failed', $message, [ 'status' => $status ] );
+		return new WP_Error( 'shopper_snapshot_failed', $message, [ 'status' => $status ] );
 	}
 }

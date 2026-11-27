@@ -7,7 +7,7 @@
  *
  * The test suite empties this database on every run. Never point it at a real site.
  *
- * @package CustomerLens
+ * @package ShopperSnapshot
  */
 
 if ( file_exists( __DIR__ . '/wp-tests-config.local.php' ) ) {

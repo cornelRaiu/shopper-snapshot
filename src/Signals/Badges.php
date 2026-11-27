@@ -1,8 +1,8 @@
 <?php
 
-namespace CustomerLens\Signals;
+namespace ShopperSnapshot\Signals;
 
-use CustomerLens\Identity\Customers;
+use ShopperSnapshot\Identity\Customers;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,57 +45,57 @@ final class Badges {
 		$refused = (int) ( $signals['refused_count'] ?? 0 );
 		if ( $refused ) {
 			/* translators: %s: number of refused cash-on-delivery parcels. */
-			$label    = sprintf( _n( '%s refused COD', '%s refused COD', $refused, 'customer-lens' ), number_format_i18n( $refused ) );
+			$label    = sprintf( _n( '%s refused COD', '%s refused COD', $refused, 'shopper-snapshot' ), number_format_i18n( $refused ) );
 			$badges[] = self::badge( 'refused', $label, self::level( $refused, (int) $settings['refused_warning'], (int) $settings['refused_critical'] ) );
 		}
 
 		if ( $customer && Customers::FLAG_WATCH === (int) $customer->flag_status ) {
-			$badges[] = self::badge( 'flag', __( 'Flagged: watch', 'customer-lens' ), self::WARNING );
+			$badges[] = self::badge( 'flag', __( 'Flagged: watch', 'shopper-snapshot' ), self::WARNING );
 		} elseif ( $customer && Customers::FLAG_TRUSTED === (int) $customer->flag_status ) {
-			$badges[] = self::badge( 'flag', __( 'Trusted', 'customer-lens' ), self::GOOD );
+			$badges[] = self::badge( 'flag', __( 'Trusted', 'shopper-snapshot' ), self::GOOD );
 		}
 
 		$refunds = (int) ( $signals['refunds_count'] ?? 0 );
 		if ( $refunds ) {
 			$label = $with_totals && ! empty( $signals['refunds_total'] )
 				/* translators: 1: number of refunds, 2: refunded amount, such as €38. */
-				? sprintf( _n( '%1$s refund (%2$s)', '%1$s refunds (%2$s)', $refunds, 'customer-lens' ), number_format_i18n( $refunds ), self::money( (float) $signals['refunds_total'], (string) $signals['currency'] ) )
+				? sprintf( _n( '%1$s refund (%2$s)', '%1$s refunds (%2$s)', $refunds, 'shopper-snapshot' ), number_format_i18n( $refunds ), self::money( (float) $signals['refunds_total'], (string) $signals['currency'] ) )
 				/* translators: %s: number of refunds. */
-				: sprintf( _n( '%s refund', '%s refunds', $refunds, 'customer-lens' ), number_format_i18n( $refunds ) );
+				: sprintf( _n( '%s refund', '%s refunds', $refunds, 'shopper-snapshot' ), number_format_i18n( $refunds ) );
 			$badges[] = self::badge( 'refunds', $label, self::level( $refunds, (int) $settings['refunds_warning'] ) );
 		}
 
 		$cancels = (int) ( $signals['cancels_count'] ?? 0 );
 		if ( $cancels ) {
 			/* translators: %s: number of cancelled orders. */
-			$label    = sprintf( _n( '%s cancelled', '%s cancelled', $cancels, 'customer-lens' ), number_format_i18n( $cancels ) );
+			$label    = sprintf( _n( '%s cancelled', '%s cancelled', $cancels, 'shopper-snapshot' ), number_format_i18n( $cancels ) );
 			$badges[] = self::badge( 'cancels', $label, self::level( $cancels, (int) $settings['cancels_warning'] ) );
 		}
 
 		$failed = (int) ( $signals['failed_payments_count'] ?? 0 );
 		if ( $failed ) {
 			/* translators: %s: number of failed payments. */
-			$label    = sprintf( _n( '%s failed payment', '%s failed payments', $failed, 'customer-lens' ), number_format_i18n( $failed ) );
+			$label    = sprintf( _n( '%s failed payment', '%s failed payments', $failed, 'shopper-snapshot' ), number_format_i18n( $failed ) );
 			$badges[] = self::badge( 'failed', $label, self::level( $failed, (int) $settings['failed_warning'] ) );
 		}
 
 		$chargebacks = (int) ( $signals['chargebacks_count'] ?? 0 );
 		if ( $chargebacks ) {
 			/* translators: %s: number of chargebacks. */
-			$label    = sprintf( _n( '%s chargeback', '%s chargebacks', $chargebacks, 'customer-lens' ), number_format_i18n( $chargebacks ) );
+			$label    = sprintf( _n( '%s chargeback', '%s chargebacks', $chargebacks, 'shopper-snapshot' ), number_format_i18n( $chargebacks ) );
 			$badges[] = self::badge( 'chargebacks', $label, self::level( $chargebacks, 0, (int) $settings['chargebacks_critical'] ) );
 		}
 
 		if ( $with_totals && $previous_order_at ) {
 			$days = max( 0, (int) floor( ( time() - strtotime( $previous_order_at . ' UTC' ) ) / DAY_IN_SECONDS ) );
 			/* translators: %s: number of days. */
-			$label    = 0 === $days ? __( 'Last order today', 'customer-lens' ) : sprintf( _n( 'Last order %s day ago', 'Last order %s days ago', $days, 'customer-lens' ), number_format_i18n( $days ) );
+			$label    = 0 === $days ? __( 'Last order today', 'shopper-snapshot' ) : sprintf( _n( 'Last order %s day ago', 'Last order %s days ago', $days, 'shopper-snapshot' ), number_format_i18n( $days ) );
 			$badges[] = self::badge( 'last_order', $label, self::NEUTRAL );
 		}
 
 		if ( $with_totals && ( $signals['orders_count'] ?? 0 ) > 1 ) {
 			/* translators: %s: amount, such as €174. */
-			$badges[] = self::badge( 'net', sprintf( __( '%s net lifetime', 'customer-lens' ), self::money( (float) $signals['net_total'], (string) $signals['currency'] ) ), self::NEUTRAL );
+			$badges[] = self::badge( 'net', sprintf( __( '%s net lifetime', 'shopper-snapshot' ), self::money( (float) $signals['net_total'], (string) $signals['currency'] ) ), self::NEUTRAL );
 		}
 
 		return $badges;
@@ -119,7 +119,7 @@ final class Badges {
 	/** "First order", "2nd order", "11th order". Each English suffix is its own string for translators. */
 	public static function ordinal_label( int $n ): string {
 		if ( 1 === $n ) {
-			return __( 'First order', 'customer-lens' );
+			return __( 'First order', 'shopper-snapshot' );
 		}
 
 		$number = number_format_i18n( $n );
@@ -128,16 +128,16 @@ final class Badges {
 		switch ( $teen ? 0 : $n % 10 ) {
 			case 1:
 				/* translators: %s: ordinal number ending in 1, such as 21. Used as "21st order". */
-				return sprintf( __( '%sst order', 'customer-lens' ), $number );
+				return sprintf( __( '%sst order', 'shopper-snapshot' ), $number );
 			case 2:
 				/* translators: %s: ordinal number ending in 2, such as 2. Used as "2nd order". */
-				return sprintf( __( '%snd order', 'customer-lens' ), $number );
+				return sprintf( __( '%snd order', 'shopper-snapshot' ), $number );
 			case 3:
 				/* translators: %s: ordinal number ending in 3, such as 3. Used as "3rd order". */
-				return sprintf( __( '%srd order', 'customer-lens' ), $number );
+				return sprintf( __( '%srd order', 'shopper-snapshot' ), $number );
 			default:
 				/* translators: %s: ordinal number, such as 4. Used as "4th order". */
-				return sprintf( __( '%sth order', 'customer-lens' ), $number );
+				return sprintf( __( '%sth order', 'shopper-snapshot' ), $number );
 		}
 	}
 

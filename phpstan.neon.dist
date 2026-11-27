@@ -4,7 +4,7 @@ parameters:
 		min: 80100
 		max: 80599
 	paths:
-		- customer-lens.php
+		- shopper-snapshot.php
 		- uninstall.php
 		- src
 		- templates
@@ -21,4 +21,4 @@ parameters:
 		# The requirements check exists for sites running PHP below the supported minimum.
 		-
 			identifier: booleanOr.leftAlwaysFalse
-			path: customer-lens.php
+			path: shopper-snapshot.php

@@ -1,13 +1,13 @@
 <?php
 
-namespace CustomerLens;
+namespace ShopperSnapshot;
 
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\Merger;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Orders\OrderSync;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\Merger;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Orders\OrderSync;
+use ShopperSnapshot\Signals\Signals;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;

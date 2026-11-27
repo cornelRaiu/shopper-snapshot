@@ -1,18 +1,18 @@
 <?php
 
-namespace CustomerLens;
+namespace ShopperSnapshot;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
-use CustomerLens\Admin\OrderPanel;
-use CustomerLens\Admin\OrdersList;
-use CustomerLens\Admin\SettingsPage;
-use CustomerLens\Cli\Command;
-use CustomerLens\Import\Importer;
-use CustomerLens\Install\Schema;
-use CustomerLens\Orders\OrderSync;
-use CustomerLens\Maintenance\Maintenance;
-use CustomerLens\Privacy\Privacy;
-use CustomerLens\Rest\Routes;
+use ShopperSnapshot\Admin\OrderPanel;
+use ShopperSnapshot\Admin\OrdersList;
+use ShopperSnapshot\Admin\SettingsPage;
+use ShopperSnapshot\Cli\Command;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Orders\OrderSync;
+use ShopperSnapshot\Maintenance\Maintenance;
+use ShopperSnapshot\Privacy\Privacy;
+use ShopperSnapshot\Rest\Routes;
 use WP_CLI;
 
 defined( 'ABSPATH' ) || exit;
@@ -59,7 +59,7 @@ final class Plugin {
 		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			WP_CLI::add_command( 'customer-lens', Command::class );
+			WP_CLI::add_command( 'shopper-snapshot', Command::class );
 		}
 	}
 
@@ -88,7 +88,7 @@ final class Plugin {
 			esc_html(
 				sprintf(
 					/* translators: %s: minimum WooCommerce version, such as 8.2. */
-					__( 'Customer Lens needs WooCommerce %s or later, active on this site, so it is not running.', 'customer-lens' ),
+					__( 'Shopper Snapshot needs WooCommerce %s or later, active on this site, so it is not running.', 'shopper-snapshot' ),
 					self::MIN_WC
 				)
 			)
@@ -101,10 +101,10 @@ final class Plugin {
 	 */
 	public static function load_textdomain(): void {
 		$locale = determine_locale();
-		$bundle = dirname( self::$file ) . '/languages/customer-lens-' . $locale . '.mo';
+		$bundle = dirname( self::$file ) . '/languages/shopper-snapshot-' . $locale . '.mo';
 
-		if ( ! is_readable( WP_LANG_DIR . '/plugins/customer-lens-' . $locale . '.mo' ) && is_readable( $bundle ) ) {
-			load_textdomain( 'customer-lens', $bundle, $locale );
+		if ( ! is_readable( WP_LANG_DIR . '/plugins/shopper-snapshot-' . $locale . '.mo' ) && is_readable( $bundle ) ) {
+			load_textdomain( 'shopper-snapshot', $bundle, $locale );
 		}
 	}
 

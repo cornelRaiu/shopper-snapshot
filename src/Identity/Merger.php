@@ -1,12 +1,12 @@
 <?php
 
-namespace CustomerLens\Identity;
+namespace ShopperSnapshot\Identity;
 
-use CustomerLens\Db;
-use CustomerLens\Events\Events;
-use CustomerLens\Install\Schema;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Db;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Signals\Signals;
 
 defined( 'ABSPATH' ) || exit;
 

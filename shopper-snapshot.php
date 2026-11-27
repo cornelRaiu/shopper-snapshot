@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:          Customer Lens – Customer History & Risk Signals for WooCommerce
- * Plugin URI:           https://customerlens.app/
+ * Plugin Name:          Shopper Snapshot – Customer History & Risk Signals for WooCommerce
+ * Plugin URI:           https://www.master-webtools.com/plugins/shopper-snapshot/
  * Description:          Shows each customer's previous orders and risk signals on the WooCommerce order screen: refunds, cancellations, failed payments and refused deliveries, matched by email, phone and address.
  * Version:              1.0.0
  * Requires at least:    6.4
@@ -11,15 +11,15 @@
  * Author URI:           https://www.cornelraiu.com/
  * License:              GPLv3 or later
  * License URI:          https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:          customer-lens
+ * Text Domain:          shopper-snapshot
  * Domain Path:          /languages
  * WC requires at least: 8.2
  * WC tested up to:      11.2
  *
- * @package CustomerLens
+ * @package ShopperSnapshot
  */
 
-namespace CustomerLens;
+namespace ShopperSnapshot;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -41,8 +41,8 @@ function show_problem( $problem ) {
 			}
 
 			$message = 'requirements' === $problem
-				? __( 'Customer Lens needs PHP 8.1 or later and WordPress 6.4 or later, so it is not running. Update PHP or WordPress to use it.', 'customer-lens' )
-				: __( 'Customer Lens is missing its vendor folders, so it is not running. Run composer install, or reinstall the plugin from WordPress.org.', 'customer-lens' );
+				? __( 'Shopper Snapshot needs PHP 8.1 or later and WordPress 6.4 or later, so it is not running. Update PHP or WordPress to use it.', 'shopper-snapshot' )
+				: __( 'Shopper Snapshot is missing its vendor folders, so it is not running. Run composer install, or reinstall the plugin from WordPress.org.', 'shopper-snapshot' );
 
 			printf( '<div class="notice notice-error"><p>%s</p></div>', esc_html( $message ) );
 		}

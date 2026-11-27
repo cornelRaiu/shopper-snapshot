@@ -1,11 +1,11 @@
 <?php
 
-namespace CustomerLens\Import;
+namespace ShopperSnapshot\Import;
 
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Plugin;
-use CustomerLens\Orders\OrderSync;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Plugin;
+use ShopperSnapshot\Orders\OrderSync;
+use ShopperSnapshot\Signals\Signals;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ final class Importer {
 
 	public const STATE_OPTION = 'mwtcl_import';
 	public const BATCH_HOOK   = 'mwtcl_import_batch';
-	public const GROUP        = 'customer-lens';
+	public const GROUP        = 'shopper-snapshot';
 	public const BATCH_SIZE   = 200;
 
 	public const RUNNING = 'running';
@@ -190,7 +190,7 @@ final class Importer {
 		if ( self::RUNNING !== $state['status'] || ! $screen || ! current_user_can( Plugin::capability() ) ) {
 			return;
 		}
-		if ( ! in_array( $screen->id, [ 'dashboard', 'plugins', 'woocommerce_page_wc-orders', 'edit-shop_order', 'shop_order', 'toplevel_page_customer-lens' ], true ) ) {
+		if ( ! in_array( $screen->id, [ 'dashboard', 'plugins', 'woocommerce_page_wc-orders', 'edit-shop_order', 'shop_order', 'toplevel_page_shopper-snapshot' ], true ) ) {
 			return;
 		}
 
@@ -199,7 +199,7 @@ final class Importer {
 			esc_html(
 				sprintf(
 					/* translators: 1: orders indexed so far, 2: all orders. */
-					__( 'Customer Lens is indexing your orders: %1$s of %2$s. Until it finishes, order screens show part of each customer\'s history.', 'customer-lens' ),
+					__( 'Shopper Snapshot is indexing your orders: %1$s of %2$s. Until it finishes, order screens show part of each customer\'s history.', 'shopper-snapshot' ),
 					number_format_i18n( (int) $state['done'] ),
 					number_format_i18n( (int) $state['total'] )
 				)

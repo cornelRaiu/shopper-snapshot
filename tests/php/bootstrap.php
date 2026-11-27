@@ -29,7 +29,7 @@ tests_add_filter(
 	'muplugins_loaded',
 	static function () use ( $mwtcl_root, $mwtcl_wc_dir ) {
 		require $mwtcl_wc_dir . '/woocommerce.php';
-		require $mwtcl_root . '/customer-lens.php';
+		require $mwtcl_root . '/shopper-snapshot.php';
 	}
 );
 

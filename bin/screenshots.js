@@ -2,7 +2,7 @@
 /**
  * Takes the screenshots for the WordPress.org listing, into .wordpress-org/.
  *
- * Usage: WP_BASE_URL=https://customer-lens-demo.test WP_CLI="wp --path=/path/to/demo" npm run screenshots
+ * Usage: WP_BASE_URL=https://shopper-snapshot-demo.test WP_CLI="wp --path=/path/to/demo" npm run screenshots
  *
  * Run it against a demo store filled by bin/demo-data.php, never a real one: the screenshots show
  * customers. It logs in as the demo shop manager with a one-time password, which it replaces with a
@@ -13,7 +13,7 @@ const { execFileSync } = require( 'node:child_process' );
 const path = require( 'node:path' );
 const { chromium } = require( '@playwright/test' );
 
-const base = ( process.env.WP_BASE_URL || 'https://customer-lens-demo.test' ).replace( /\/$/, '' );
+const base = ( process.env.WP_BASE_URL || 'https://shopper-snapshot-demo.test' ).replace( /\/$/, '' );
 const out = path.join( __dirname, '..', '.wordpress-org' );
 const demo = { username: 'ana', password: crypto.randomBytes( 16 ).toString( 'hex' ) };
 
@@ -30,12 +30,12 @@ function setUp() {
 	return JSON.parse(
 		wpEval( `
 			$user = get_user_by( 'login', '${ demo.username }' );
-			if ( ! $user || ! get_option( 'customer_lens_demo_order' ) ) {
-				WP_CLI::error( 'Fill the demo store first: CUSTOMER_LENS_DEMO=1 wp eval-file bin/demo-data.php' );
+			if ( ! $user || ! get_option( 'shopper_snapshot_demo_order' ) ) {
+				WP_CLI::error( 'Fill the demo store first: SHOPPER_SNAPSHOT_DEMO=1 wp eval-file bin/demo-data.php' );
 			}
 			wp_set_password( '${ demo.password }', $user->ID );
-			update_option( CustomerLens\\Settings::OPTION, CustomerLens\\Settings::defaults() );
-			echo wp_json_encode( [ 'order' => (int) get_option( 'customer_lens_demo_order' ) ] );
+			update_option( ShopperSnapshot\\Settings::OPTION, ShopperSnapshot\\Settings::defaults() );
+			echo wp_json_encode( [ 'order' => (int) get_option( 'shopper_snapshot_demo_order' ) ] );
 		` )
 	);
 }
@@ -101,8 +101,8 @@ async function shoot( page, file, { selector, height = 800, margin = 24, crop = 
 
 		// 1: the panel on the order screen.
 		await page.goto( `${ base }/wp-admin/admin.php?page=wc-orders&action=edit&id=${ data.order }` );
-		await page.locator( '#customer-lens-panel .mwtcl-strip' ).waitFor();
-		await shoot( page, 'screenshot-1.png', { selector: '#customer-lens-panel', height: 1100, margin: 16, crop: true } );
+		await page.locator( '#shopper-snapshot-panel .mwtcl-strip' ).waitFor();
+		await shoot( page, 'screenshot-1.png', { selector: '#shopper-snapshot-panel', height: 1100, margin: 16, crop: true } );
 
 		// 2: the flag dialog.
 		await page.locator( '[data-mwtcl-open="flag"]' ).click();
@@ -110,9 +110,9 @@ async function shoot( page, file, { selector, height = 800, margin = 24, crop = 
 		await page.screenshot( { path: path.join( out, 'screenshot-2.png' ) } );
 		await page.keyboard.press( 'Escape' );
 
-		// 3: the orders list with the Customer Lens column.
+		// 3: the orders list with the Shopper Snapshot column.
 		await page.goto( `${ base }/wp-admin/admin.php?page=wc-orders` );
-		await page.locator( '.column-customer_lens' ).first().waitFor();
+		await page.locator( '.column-shopper_snapshot' ).first().waitFor();
 		await shoot( page, 'screenshot-3.png', { selector: '.wp-header-end', height: 760, margin: 60 } );
 
 		// 4: the list filtered to customers with refused deliveries.
@@ -120,11 +120,11 @@ async function shoot( page, file, { selector, height = 800, margin = 24, crop = 
 		await shoot( page, 'screenshot-4.png', { selector: '.wp-header-end', height: 620, margin: 60 } );
 
 		// 5: the settings.
-		await page.goto( `${ base }/wp-admin/admin.php?page=customer-lens` );
+		await page.goto( `${ base }/wp-admin/admin.php?page=shopper-snapshot` );
 		await shoot( page, 'screenshot-5.png', { height: 1000 } );
 
 		// 6: the privacy tab.
-		await page.goto( `${ base }/wp-admin/admin.php?page=customer-lens&tab=privacy` );
+		await page.goto( `${ base }/wp-admin/admin.php?page=shopper-snapshot&tab=privacy` );
 		await shoot( page, 'screenshot-6.png', { height: 860 } );
 	} finally {
 		await browser.close();

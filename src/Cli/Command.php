@@ -1,11 +1,11 @@
 <?php
 
-namespace CustomerLens\Cli;
+namespace ShopperSnapshot\Cli;
 
-use CustomerLens\Import\Importer;
-use CustomerLens\Install\Schema;
-use CustomerLens\Privacy\Privacy;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Privacy\Privacy;
+use ShopperSnapshot\Signals\Signals;
 use WP_CLI;
 
 defined( 'ABSPATH' ) || exit;
@@ -34,8 +34,8 @@ final class Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp customer-lens import
-	 *     wp customer-lens import --restart
+	 *     wp shopper-snapshot import
+	 *     wp shopper-snapshot import --restart
 	 *
 	 * @param string[]              $args
 	 * @param array<string, string> $assoc_args
@@ -109,8 +109,8 @@ final class Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp customer-lens rebuild
-	 *     wp customer-lens rebuild --customer=1204
+	 *     wp shopper-snapshot rebuild
+	 *     wp shopper-snapshot rebuild --customer=1204
 	 *
 	 * @param string[]              $args
 	 * @param array<string, string> $assoc_args
@@ -148,8 +148,8 @@ final class Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp customer-lens erase ioana.pop@example.com
-	 *     wp customer-lens erase "+40 740 000 123" --yes
+	 *     wp shopper-snapshot erase ioana.pop@example.com
+	 *     wp shopper-snapshot erase "+40 740 000 123" --yes
 	 *
 	 * @param string[]              $args
 	 * @param array<string, string> $assoc_args

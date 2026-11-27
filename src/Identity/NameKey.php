@@ -1,6 +1,6 @@
 <?php
 
-namespace CustomerLens\Identity;
+namespace ShopperSnapshot\Identity;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace CustomerLens\Orders;
+namespace ShopperSnapshot\Orders;
 
-use CustomerLens\Db;
-use CustomerLens\Install\Schema;
+use ShopperSnapshot\Db;
+use ShopperSnapshot\Install\Schema;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds the release folder dist/customer-lens/ and dist/customer-lens.zip.
+# Builds the release folder dist/shopper-snapshot/ and dist/shopper-snapshot.zip.
 # The folder is what Plugin Check inspects and what gets deployed to WordPress.org.
 set -euo pipefail
 
-slug="customer-lens"
+slug="shopper-snapshot"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 dist="$root/dist"
 target="$dist/$slug"

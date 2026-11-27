@@ -1,17 +1,17 @@
 <?php
 
-namespace CustomerLens\Admin;
+namespace ShopperSnapshot\Admin;
 
-use CustomerLens\Actions;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\Identities;
-use CustomerLens\Identity\Merger;
-use CustomerLens\Import\Importer;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Settings;
-use CustomerLens\Signals\Badges;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\Identities;
+use ShopperSnapshot\Identity\Merger;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Settings;
+use ShopperSnapshot\Signals\Badges;
+use ShopperSnapshot\Signals\Signals;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -131,7 +131,7 @@ final class Panel {
 		$names = [];
 		foreach ( array_unique( array_filter( array_map( 'intval', $ids ) ) ) as $id ) {
 			$user         = get_userdata( $id );
-			$names[ $id ] = $user ? $user->display_name : __( 'A former user', 'customer-lens' );
+			$names[ $id ] = $user ? $user->display_name : __( 'A former user', 'shopper-snapshot' );
 		}
 
 		return $names;
@@ -144,7 +144,7 @@ final class Panel {
 		}
 
 		/* translators: Short date format, see https://www.php.net/manual/datetime.format.php */
-		return (string) wp_date( __( 'M j, Y', 'customer-lens' ), (int) strtotime( $utc . ' UTC' ) );
+		return (string) wp_date( __( 'M j, Y', 'shopper-snapshot' ), (int) strtotime( $utc . ' UTC' ) );
 	}
 
 	/** What the timeline says about an event. */
@@ -155,19 +155,19 @@ final class Panel {
 			case Events::NOTE:
 				return (string) ( $payload['text'] ?? '' );
 			case Events::FLAG:
-				$what = Customers::FLAG_TRUSTED === (int) ( $payload['status'] ?? 0 ) ? __( 'Marked as trusted.', 'customer-lens' ) : __( 'Flagged: watch.', 'customer-lens' );
+				$what = Customers::FLAG_TRUSTED === (int) ( $payload['status'] ?? 0 ) ? __( 'Marked as trusted.', 'shopper-snapshot' ) : __( 'Flagged: watch.', 'shopper-snapshot' );
 				return trim( $what . ' ' . ( $payload['reason'] ?? '' ) );
 			case Events::UNFLAG:
-				return Events::SOURCE_SYSTEM === $event->source ? __( 'The flag expired.', 'customer-lens' ) : __( 'Flag removed.', 'customer-lens' );
+				return Events::SOURCE_SYSTEM === $event->source ? __( 'The flag expired.', 'shopper-snapshot' ) : __( 'Flag removed.', 'shopper-snapshot' );
 			case Events::REFUSED_DELIVERY:
 				/* translators: %s: order number. */
-				return sprintf( __( 'Refused delivery of order #%s.', 'customer-lens' ), (string) $event->order_id );
+				return sprintf( __( 'Refused delivery of order #%s.', 'shopper-snapshot' ), (string) $event->order_id );
 			case Events::MERGE:
 				/* translators: %s: customer number. */
-				return sprintf( __( 'Merged customer #%s into this one.', 'customer-lens' ), (string) ( $payload['from'] ?? '' ) );
+				return sprintf( __( 'Merged customer #%s into this one.', 'shopper-snapshot' ), (string) ( $payload['from'] ?? '' ) );
 			case Events::UNMERGE:
 				/* translators: %s: customer number. */
-				return sprintf( __( 'Split customer #%s back out.', 'customer-lens' ), (string) ( $payload['from'] ?? '' ) );
+				return sprintf( __( 'Split customer #%s back out.', 'shopper-snapshot' ), (string) ( $payload['from'] ?? '' ) );
 		}
 
 		return (string) $event->type;
@@ -176,22 +176,22 @@ final class Panel {
 	/** "same phone", "same email and phone". */
 	public static function via( array $kinds ): string {
 		$labels = [
-			Identities::EMAIL   => __( 'email', 'customer-lens' ),
-			Identities::PHONE   => __( 'phone', 'customer-lens' ),
-			Identities::ADDRESS => __( 'address', 'customer-lens' ),
-			'user'              => __( 'account', 'customer-lens' ),
+			Identities::EMAIL   => __( 'email', 'shopper-snapshot' ),
+			Identities::PHONE   => __( 'phone', 'shopper-snapshot' ),
+			Identities::ADDRESS => __( 'address', 'shopper-snapshot' ),
+			'user'              => __( 'account', 'shopper-snapshot' ),
 		];
 		$names  = array_values( array_intersect_key( $labels, array_flip( $kinds ) ) );
 
 		/* translators: %s: what two customers have in common, such as "phone" or "email, phone". */
-		return sprintf( __( 'same %s', 'customer-lens' ), wp_sprintf_l( '%l', $names ) );
+		return sprintf( __( 'same %s', 'shopper-snapshot' ), wp_sprintf_l( '%l', $names ) );
 	}
 
 	public static function kind_label( string $kind ): string {
 		$labels = [
-			Identities::EMAIL   => __( 'email', 'customer-lens' ),
-			Identities::PHONE   => __( 'phone', 'customer-lens' ),
-			Identities::ADDRESS => __( 'address', 'customer-lens' ),
+			Identities::EMAIL   => __( 'email', 'shopper-snapshot' ),
+			Identities::PHONE   => __( 'phone', 'shopper-snapshot' ),
+			Identities::ADDRESS => __( 'address', 'shopper-snapshot' ),
 		];
 
 		return $labels[ $kind ] ?? $kind;

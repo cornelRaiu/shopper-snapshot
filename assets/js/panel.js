@@ -1,5 +1,5 @@
 /**
- * The Customer Lens panel on the order screen. The server renders the panel; this file asks it for a new
+ * The Shopper Snapshot panel on the order screen. The server renders the panel; this file asks it for a new
  * one after every filter, page change or action, and swaps it in. No build step.
  */
 ( function () {
@@ -7,7 +7,7 @@
 
 	const settings = window.mwtclPanel || { i18n: {} };
 	const apiFetch = window.wp && window.wp.apiFetch;
-	const base = '/customer-lens/v1';
+	const base = '/shopper-snapshot/v1';
 
 	function init( root ) {
 		const orderId = parseInt( root.dataset.mwtclOrder, 10 );
@@ -110,7 +110,7 @@
 	}
 
 	function ready() {
-		const box = document.getElementById( 'customer-lens-panel' );
+		const box = document.getElementById( 'shopper-snapshot-panel' );
 		const details = document.getElementById( 'woocommerce-order-data' );
 		if ( box && details && settings.moveUp ) {
 			details.after( box );

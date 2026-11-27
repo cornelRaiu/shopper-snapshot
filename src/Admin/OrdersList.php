@@ -1,25 +1,25 @@
 <?php
 
-namespace CustomerLens\Admin;
+namespace ShopperSnapshot\Admin;
 
-use CustomerLens\Identity\Customers;
-use CustomerLens\Install\Schema;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Plugin;
-use CustomerLens\Settings;
-use CustomerLens\Signals\Badges;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Plugin;
+use ShopperSnapshot\Settings;
+use ShopperSnapshot\Signals\Badges;
+use ShopperSnapshot\Signals\Signals;
 use WC_Order;
 use WP_Query;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The Customer Lens column and filter on the WooCommerce orders list, for HPOS and legacy storage.
+ * The Shopper Snapshot column and filter on the WooCommerce orders list, for HPOS and legacy storage.
  */
 final class OrdersList {
 
-	public const COLUMN     = 'customer_lens';
+	public const COLUMN     = 'shopper_snapshot';
 	public const FILTER_VAR = 'mwtcl_filter';
 
 	public const FIRST_TIME = 'first_time';
@@ -50,10 +50,10 @@ final class OrdersList {
 	/** @return array<string, string> Filter => label. */
 	public static function filters(): array {
 		return [
-			self::REFUSED    => __( 'Has refused deliveries', 'customer-lens' ),
-			self::REFUNDS    => __( 'Has refunds', 'customer-lens' ),
-			self::FLAGGED    => __( 'Flagged: watch', 'customer-lens' ),
-			self::FIRST_TIME => __( 'First-time customers', 'customer-lens' ),
+			self::REFUSED    => __( 'Has refused deliveries', 'shopper-snapshot' ),
+			self::REFUNDS    => __( 'Has refunds', 'shopper-snapshot' ),
+			self::FLAGGED    => __( 'Flagged: watch', 'shopper-snapshot' ),
+			self::FIRST_TIME => __( 'First-time customers', 'shopper-snapshot' ),
 		];
 	}
 
@@ -67,11 +67,11 @@ final class OrdersList {
 		foreach ( $columns as $key => $label ) {
 			$added[ $key ] = $label;
 			if ( 'order_status' === $key ) {
-				$added[ self::COLUMN ] = __( 'Customer Lens', 'customer-lens' );
+				$added[ self::COLUMN ] = __( 'Shopper Snapshot', 'shopper-snapshot' );
 			}
 		}
 		if ( ! isset( $added[ self::COLUMN ] ) ) {
-			$added[ self::COLUMN ] = __( 'Customer Lens', 'customer-lens' );
+			$added[ self::COLUMN ] = __( 'Shopper Snapshot', 'shopper-snapshot' );
 		}
 
 		return $added;
@@ -87,7 +87,7 @@ final class OrdersList {
 
 		$row = self::$rows[ $order_id ] ?? null;
 		if ( ! $row ) {
-			printf( '<span class="mwtcl-muted" title="%s">—</span>', esc_attr__( 'Not indexed yet', 'customer-lens' ) );
+			printf( '<span class="mwtcl-muted" title="%s">—</span>', esc_attr__( 'Not indexed yet', 'shopper-snapshot' ) );
 			return;
 		}
 
@@ -186,9 +186,9 @@ final class OrdersList {
 
 		$current = self::current_filter();
 		?>
-		<label class="screen-reader-text" for="mwtcl-filter"><?php esc_html_e( 'Filter by Customer Lens signals', 'customer-lens' ); ?></label>
+		<label class="screen-reader-text" for="mwtcl-filter"><?php esc_html_e( 'Filter by Shopper Snapshot signals', 'shopper-snapshot' ); ?></label>
 		<select name="<?php echo esc_attr( self::FILTER_VAR ); ?>" id="mwtcl-filter">
-			<option value=""><?php esc_html_e( 'Customer Lens', 'customer-lens' ); ?></option>
+			<option value=""><?php esc_html_e( 'Shopper Snapshot', 'shopper-snapshot' ); ?></option>
 			<?php foreach ( self::filters() as $value => $label ) : ?>
 				<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $current, $value ); ?>><?php echo esc_html( $label ); ?></option>
 			<?php endforeach; ?>

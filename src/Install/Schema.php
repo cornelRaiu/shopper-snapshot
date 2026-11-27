@@ -1,6 +1,6 @@
 <?php
 
-namespace CustomerLens\Install;
+namespace ShopperSnapshot\Install;
 
 defined( 'ABSPATH' ) || exit;
 

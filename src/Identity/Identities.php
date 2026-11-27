@@ -1,9 +1,9 @@
 <?php
 
-namespace CustomerLens\Identity;
+namespace ShopperSnapshot\Identity;
 
-use CustomerLens\Db;
-use CustomerLens\Install\Schema;
+use ShopperSnapshot\Db;
+use ShopperSnapshot\Install\Schema;
 
 defined( 'ABSPATH' ) || exit;
 

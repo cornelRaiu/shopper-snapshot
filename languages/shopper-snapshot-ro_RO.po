@@ -1,65 +1,76 @@
-# Romanian translation of Customer Lens.
+# Romanian translation of Shopper Snapshot.
 # Copyright (C) 2026 Cornel Raiu
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Lens 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/cornelRaiu/customer-lens/issues\n"
-"PO-Revision-Date: 2026-10-30 05:30+0200\n"
+"Project-Id-Version: Shopper Snapshot 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/git\n"
+"POT-Creation-Date: 2026-11-11T08:47:57+00:00\n"
+"PO-Revision-Date: 2026-11-11 10:50+0200\n"
 "Last-Translator: Cornel Raiu\n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
-"X-Domain: customer-lens\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
+"X-Domain: shopper-snapshot\n"
 
 #. Plugin Name of the plugin
-#: customer-lens.php
-msgid "Customer Lens – Customer History & Risk Signals for WooCommerce"
-msgstr "Customer Lens – Customer History & Risk Signals for WooCommerce"
+#: shopper-snapshot.php
+msgid "Shopper Snapshot – Customer History & Risk Signals for WooCommerce"
+msgstr "Shopper Snapshot – Customer History & Risk Signals for WooCommerce"
 
 #. Plugin URI of the plugin
-#: customer-lens.php
-msgid "https://customerlens.app/"
-msgstr "https://customerlens.app/"
+#: shopper-snapshot.php
+msgid "https://www.master-webtools.com/plugins/shopper-snapshot/"
+msgstr "https://www.master-webtools.com/plugins/shopper-snapshot/"
 
 #. Description of the plugin
-#: customer-lens.php
-msgid "Shows each customer's previous orders and risk signals on the WooCommerce order screen: refunds, cancellations, failed payments and refused deliveries, matched by email, phone and address."
-msgstr "Arată comenzile anterioare ale fiecărui client și semnalele de risc pe ecranul comenzii WooCommerce: rambursări, anulări, plăți eșuate și colete refuzate, regăsite după e-mail, telefon și adresă."
+#: shopper-snapshot.php
+msgid ""
+"Shows each customer's previous orders and risk signals on the WooCommerce "
+"order screen: refunds, cancellations, failed payments and refused "
+"deliveries, matched by email, phone and address."
+msgstr ""
+"Arată comenzile anterioare ale fiecărui client și semnalele de risc pe "
+"ecranul comenzii WooCommerce: rambursări, anulări, plăți eșuate și colete "
+"refuzate, regăsite după e-mail, telefon și adresă."
 
 #. Author of the plugin
-#: customer-lens.php
+#: shopper-snapshot.php
 msgid "Cornel Raiu"
 msgstr "Cornel Raiu"
 
 #. Author URI of the plugin
-#: customer-lens.php
+#: shopper-snapshot.php
 msgid "https://www.cornelraiu.com/"
 msgstr "https://www.cornelraiu.com/"
 
-#: customer-lens.php:44
-msgid "Customer Lens needs PHP 8.1 or later and WordPress 6.4 or later, so it is not running. Update PHP or WordPress to use it."
-msgstr "Customer Lens are nevoie de PHP 8.1 sau mai nou și WordPress 6.4 sau mai nou, așa că nu rulează. Actualizați PHP sau WordPress ca să îl folosiți."
+#: shopper-snapshot.php:44
+msgid ""
+"Shopper Snapshot needs PHP 8.1 or later and WordPress 6.4 or later, so it is "
+"not running. Update PHP or WordPress to use it."
+msgstr ""
+"Shopper Snapshot are nevoie de PHP 8.1 sau mai nou și WordPress 6.4 sau mai "
+"nou, așa că nu rulează. Actualizați PHP sau WordPress ca să îl folosiți."
 
-#: customer-lens.php:45
-msgid "Customer Lens is missing its vendor folders, so it is not running. Run composer install, or reinstall the plugin from WordPress.org."
-msgstr "Lui Customer Lens îi lipsesc folderele vendor, așa că nu rulează. Rulați composer install sau reinstalați modulul de pe WordPress.org."
+#: shopper-snapshot.php:45
+msgid ""
+"Shopper Snapshot is missing its vendor folders, so it is not running. Run "
+"composer install, or reinstall the plugin from WordPress.org."
+msgstr ""
+"Lui Shopper Snapshot îi lipsesc folderele vendor, așa că nu rulează. Rulați "
+"composer install sau reinstalați modulul de pe WordPress.org."
 
-#: src/Admin/OrderPanel.php:30
-#: src/Admin/OrdersList.php:70
-#: src/Admin/OrdersList.php:74
-#: src/Admin/OrdersList.php:191
-#: src/Admin/SettingsPage.php:32
-#: src/Privacy/Privacy.php:36
-#: src/Privacy/Privacy.php:46
-#: src/Privacy/Privacy.php:114
-#: src/Privacy/Privacy.php:204
-#: templates/panel.php:248
-msgid "Customer Lens"
-msgstr "Customer Lens"
+#: src/Admin/OrderPanel.php:30 src/Admin/OrdersList.php:70
+#: src/Admin/OrdersList.php:74 src/Admin/OrdersList.php:191
+#: src/Admin/SettingsPage.php:35 src/Privacy/Privacy.php:36
+#: src/Privacy/Privacy.php:46 src/Privacy/Privacy.php:114
+#: src/Privacy/Privacy.php:204 templates/panel.php:248
+msgid "Shopper Snapshot"
+msgstr "Shopper Snapshot"
 
 #: src/Admin/OrderPanel.php:70
 msgid "Count a refused delivery for this order?"
@@ -70,8 +81,12 @@ msgid "Take back the refused delivery of this order?"
 msgstr "Anulați coletul refuzat înregistrat pentru această comandă?"
 
 #: src/Admin/OrderPanel.php:72
-msgid "Merge the other customer into this one? Their orders, identities and notes move here. You can undo it for 30 days."
-msgstr "Uniți celălalt client cu acesta? Comenzile, datele de identificare și notițele lui se mută aici. Puteți reveni timp de 30 de zile."
+msgid ""
+"Merge the other customer into this one? Their orders, identities and notes "
+"move here. You can undo it for 30 days."
+msgstr ""
+"Uniți celălalt client cu acesta? Comenzile, datele de identificare și "
+"notițele lui se mută aici. Puteți reveni timp de 30 de zile."
 
 #: src/Admin/OrderPanel.php:73
 msgid "Split the merged customer back out?"
@@ -86,8 +101,10 @@ msgid "Remove the flag?"
 msgstr "Eliminați marcajul?"
 
 #: src/Admin/OrderPanel.php:76
-msgid "Customer Lens could not do that. Reload the page and try again."
-msgstr "Customer Lens nu a putut face asta. Reîncărcați pagina și încercați din nou."
+msgid "Shopper Snapshot could not do that. Reload the page and try again."
+msgstr ""
+"Shopper Snapshot nu a putut face asta. Reîncărcați pagina și încercați din "
+"nou."
 
 #: src/Admin/OrdersList.php:53
 msgid "Has refused deliveries"
@@ -97,8 +114,7 @@ msgstr "Cu colete refuzate"
 msgid "Has refunds"
 msgstr "Cu rambursări"
 
-#: src/Admin/OrdersList.php:55
-#: src/Signals/Badges.php:53
+#: src/Admin/OrdersList.php:55 src/Signals/Badges.php:53
 msgid "Flagged: watch"
 msgstr "Marcat: atenție"
 
@@ -111,8 +127,8 @@ msgid "Not indexed yet"
 msgstr "Neindexată încă"
 
 #: src/Admin/OrdersList.php:189
-msgid "Filter by Customer Lens signals"
-msgstr "Filtrați după semnalele Customer Lens"
+msgid "Filter by Shopper Snapshot signals"
+msgstr "Filtrați după semnalele Shopper Snapshot"
 
 #: src/Admin/Panel.php:134
 msgid "A former user"
@@ -157,18 +173,15 @@ msgstr "Clientul #%s a fost unit cu acesta."
 msgid "Split customer #%s back out."
 msgstr "Clientul #%s a fost separat din nou."
 
-#: src/Admin/Panel.php:179
-#: src/Admin/Panel.php:192
+#: src/Admin/Panel.php:179 src/Admin/Panel.php:192
 msgid "email"
 msgstr "e-mail"
 
-#: src/Admin/Panel.php:180
-#: src/Admin/Panel.php:193
+#: src/Admin/Panel.php:180 src/Admin/Panel.php:193
 msgid "phone"
 msgstr "telefon"
 
-#: src/Admin/Panel.php:181
-#: src/Admin/Panel.php:194
+#: src/Admin/Panel.php:181 src/Admin/Panel.php:194
 msgid "address"
 msgstr "adresă"
 
@@ -182,217 +195,267 @@ msgstr "cont"
 msgid "same %s"
 msgstr "același %s"
 
-#: src/Admin/SettingsPage.php:33
-#: src/Admin/SettingsPage.php:93
-msgid "Customer Lens settings"
-msgstr "Setări Customer Lens"
+#: src/Admin/SettingsPage.php:36 src/Admin/SettingsPage.php:96
+msgid "Shopper Snapshot settings"
+msgstr "Setări Shopper Snapshot"
 
-#: src/Admin/SettingsPage.php:33
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:36 src/Admin/SettingsPage.php:64
 msgid "Settings"
 msgstr "Setări"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:75
 msgid "You are not allowed to do that."
 msgstr "Nu aveți permisiunea să faceți asta."
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:98
 msgid "Settings sections"
 msgstr "Secțiunile setărilor"
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:99
 msgid "General"
 msgstr "General"
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:100
 msgid "Privacy"
 msgstr "Confidențialitate"
 
-#: src/Admin/SettingsPage.php:106
+#: src/Admin/SettingsPage.php:109
 msgid "Badges"
 msgstr "Etichete"
 
-#: src/Admin/SettingsPage.php:107
-msgid "Every signal is a count. A count turns into a yellow warning, or a red critical badge, from the number you set here. 0 keeps that badge grey."
-msgstr "Fiecare semnal este un număr. De la valoarea setată aici, numărul devine o etichetă galbenă de avertizare sau una roșie, critică. 0 lasă eticheta gri."
-
 #: src/Admin/SettingsPage.php:110
+msgid ""
+"Every signal is a count. A count turns into a yellow warning, or a red "
+"critical badge, from the number you set here. 0 keeps that badge grey."
+msgstr ""
+"Fiecare semnal este un număr. De la valoarea setată aici, numărul devine o "
+"etichetă galbenă de avertizare sau una roșie, critică. 0 lasă eticheta gri."
+
+#: src/Admin/SettingsPage.php:113
 msgid "Refunds"
 msgstr "Rambursări"
 
-#: src/Admin/SettingsPage.php:110
-#: src/Admin/SettingsPage.php:114
-#: src/Admin/SettingsPage.php:119
-#: src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:113 src/Admin/SettingsPage.php:117
+#: src/Admin/SettingsPage.php:122 src/Admin/SettingsPage.php:123
 msgid "warning from"
 msgstr "avertizare de la"
 
-#: src/Admin/SettingsPage.php:112
+#: src/Admin/SettingsPage.php:115
 msgid "Refused deliveries"
 msgstr "Colete refuzate"
 
-#: src/Admin/SettingsPage.php:115
-#: src/Admin/SettingsPage.php:121
+#: src/Admin/SettingsPage.php:118 src/Admin/SettingsPage.php:124
 msgid "critical from"
 msgstr "critic de la"
 
-#: src/Admin/SettingsPage.php:119
+#: src/Admin/SettingsPage.php:122
 msgid "Cancelled orders"
 msgstr "Comenzi anulate"
 
-#: src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:123
 msgid "Failed payments"
 msgstr "Plăți eșuate"
 
-#: src/Admin/SettingsPage.php:121
+#: src/Admin/SettingsPage.php:124
 msgid "Chargebacks"
 msgstr "Chargebackuri"
 
-#: src/Admin/SettingsPage.php:124
+#: src/Admin/SettingsPage.php:127
 msgid "First orders"
 msgstr "Prima comandă"
 
-#: src/Admin/SettingsPage.php:127
+#: src/Admin/SettingsPage.php:130
 msgid "Show \"First order\" as a warning"
 msgstr "Afișează „Prima comandă” ca avertizare"
 
-#: src/Admin/SettingsPage.php:128
-msgid "Useful when first-time cash-on-delivery orders are the ones that get refused."
-msgstr "Util când tocmai comenzile ramburs ale clienților noi sunt cele refuzate."
+#: src/Admin/SettingsPage.php:131
+msgid ""
+"Useful when first-time cash-on-delivery orders are the ones that get refused."
+msgstr ""
+"Util când tocmai comenzile ramburs ale clienților noi sunt cele refuzate."
 
-#: src/Admin/SettingsPage.php:133
+#: src/Admin/SettingsPage.php:136
 msgid "History"
 msgstr "Istoric"
 
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:139
 msgid "Keep events for"
 msgstr "Păstrează evenimentele"
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:142
 msgid "months"
 msgstr "luni"
 
-#: src/Admin/SettingsPage.php:140
-msgid "Refunds, refused deliveries and other events older than this are deleted every night, and stop counting. Notes stay until the customer asks for erasure."
-msgstr "Rambursările, coletele refuzate și celelalte evenimente mai vechi de atât sunt șterse în fiecare noapte și nu mai sunt numărate. Notițele rămân până când clientul cere ștergerea datelor."
+#: src/Admin/SettingsPage.php:143
+msgid ""
+"Refunds, refused deliveries and other events older than this are deleted "
+"every night, and stop counting. Notes stay until the customer asks for "
+"erasure."
+msgstr ""
+"Rambursările, coletele refuzate și celelalte evenimente mai vechi de atât "
+"sunt șterse în fiecare noapte și nu mai sunt numărate. Notițele rămân până "
+"când clientul cere ștergerea datelor."
 
-#: src/Admin/SettingsPage.php:145
+#: src/Admin/SettingsPage.php:148
 msgid "Privacy policy"
 msgstr "Politica de confidențialitate"
 
-#: src/Admin/SettingsPage.php:146
-msgid "Customer Lens processes data your store already holds, for fulfilment and fraud prevention. Add a paragraph like this one to your privacy policy. It is also suggested under Settings > Privacy > Policy Guide."
-msgstr "Customer Lens prelucrează date pe care magazinul le deține deja, pentru onorarea comenzilor și prevenirea fraudei. Adăugați un paragraf ca acesta în politica de confidențialitate. Este sugerat și în Setări > Confidențialitate > Ghid pentru politică."
+#: src/Admin/SettingsPage.php:149
+msgid ""
+"Shopper Snapshot processes data your store already holds, for fulfilment and "
+"fraud prevention. Add a paragraph like this one to your privacy policy. It "
+"is also suggested under Settings > Privacy > Policy Guide."
+msgstr ""
+"Shopper Snapshot prelucrează date pe care magazinul le deține deja, pentru "
+"onorarea comenzilor și prevenirea fraudei. Adăugați un paragraf ca acesta în "
+"politica de confidențialitate. Este sugerat și în Setări > Confidențialitate "
+"> Ghid pentru politică."
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:154
 msgid "Copied"
 msgstr "Copiat"
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:154
 msgid "Copy"
 msgstr "Copiază"
 
-#: src/Admin/SettingsPage.php:155
+#: src/Admin/SettingsPage.php:158
 msgid "Uninstall"
 msgstr "Dezinstalare"
 
-#: src/Admin/SettingsPage.php:158
+#: src/Admin/SettingsPage.php:161
 msgid "Data"
 msgstr "Date"
 
-#: src/Admin/SettingsPage.php:161
-msgid "Remove all Customer Lens data when the plugin is deleted"
-msgstr "Șterge toate datele Customer Lens când modulul este șters"
+#: src/Admin/SettingsPage.php:164
+msgid "Remove all Shopper Snapshot data when the plugin is deleted"
+msgstr "Șterge toate datele Shopper Snapshot când modulul este șters"
 
-#: src/Admin/SettingsPage.php:162
-msgid "Off by default, because flags, notes and refused deliveries cannot be rebuilt from your orders."
-msgstr "Dezactivat implicit, pentru că marcajele, notițele și coletele refuzate nu pot fi reconstituite din comenzi."
+#: src/Admin/SettingsPage.php:165
+msgid ""
+"Off by default, because flags, notes and refused deliveries cannot be "
+"rebuilt from your orders."
+msgstr ""
+"Dezactivat implicit, pentru că marcajele, notițele și coletele refuzate nu "
+"pot fi reconstituite din comenzi."
 
-#: src/Admin/SettingsPage.php:181
+#: src/Admin/SettingsPage.php:184
 msgid "Order index"
 msgstr "Indexul comenzilor"
 
 #. translators: 1: orders indexed so far, 2: all orders.
-#: src/Admin/SettingsPage.php:186
+#: src/Admin/SettingsPage.php:189
 #, php-format
 msgid "Indexing past orders: %1$s of %2$s."
 msgstr "Se indexează comenzile anterioare: %1$s din %2$s."
 
-#: src/Admin/SettingsPage.php:188
-msgid "There were no past orders to index. New orders are indexed as they come in."
-msgstr "Nu au existat comenzi anterioare de indexat. Comenzile noi sunt indexate pe măsură ce sosesc."
+#: src/Admin/SettingsPage.php:191
+msgid ""
+"There were no past orders to index. New orders are indexed as they come in."
+msgstr ""
+"Nu au existat comenzi anterioare de indexat. Comenzile noi sunt indexate pe "
+"măsură ce sosesc."
 
 #. translators: 1: number of orders, 2: date.
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:194
 #, php-format
-msgid "All %1$s past orders were indexed on %2$s. New orders are indexed as they come in."
-msgstr "Toate cele %1$s comenzi anterioare au fost indexate pe %2$s. Comenzile noi sunt indexate pe măsură ce sosesc."
+msgid ""
+"All %1$s past orders were indexed on %2$s. New orders are indexed as they "
+"come in."
+msgstr ""
+"Toate cele %1$s comenzi anterioare au fost indexate pe %2$s. Comenzile noi "
+"sunt indexate pe măsură ce sosesc."
 
-#: src/Admin/SettingsPage.php:193
+#: src/Admin/SettingsPage.php:196
 msgid "Past orders have not been indexed yet."
 msgstr "Comenzile anterioare nu au fost indexate încă."
 
-#: src/Admin/SettingsPage.php:200
-msgid "Indexing again goes through every order, newest first, in the background. Flags, notes and merges are kept."
-msgstr "Reindexarea parcurge toate comenzile, de la cea mai nouă, în fundal. Marcajele, notițele și unirile se păstrează."
+#: src/Admin/SettingsPage.php:203
+msgid ""
+"Indexing again goes through every order, newest first, in the background. "
+"Flags, notes and merges are kept."
+msgstr ""
+"Reindexarea parcurge toate comenzile, de la cea mai nouă, în fundal. "
+"Marcajele, notițele și unirile se păstrează."
 
-#: src/Admin/SettingsPage.php:201
+#: src/Admin/SettingsPage.php:204
 msgid "Index all orders again"
 msgstr "Reindexează toate comenzile"
 
 #. translators: 1: orders indexed so far, 2: all orders.
 #: src/Import/Importer.php:202
 #, php-format
-msgid "Customer Lens is indexing your orders: %1$s of %2$s. Until it finishes, order screens show part of each customer's history."
-msgstr "Customer Lens indexează comenzile: %1$s din %2$s. Până termină, ecranele comenzilor arată doar o parte din istoricul fiecărui client."
+msgid ""
+"Shopper Snapshot is indexing your orders: %1$s of %2$s. Until it finishes, "
+"order screens show part of each customer's history."
+msgstr ""
+"Shopper Snapshot indexează comenzile: %1$s din %2$s. Până termină, ecranele "
+"comenzilor arată doar o parte din istoricul fiecărui client."
 
 #. translators: %s: minimum WooCommerce version, such as 8.2.
-#: src/Plugin.php:89
+#: src/Plugin.php:91
 #, php-format
-msgid "Customer Lens needs WooCommerce %s or later, active on this site, so it is not running."
-msgstr "Customer Lens are nevoie de WooCommerce %s sau mai nou, activ pe acest site, așa că nu rulează."
+msgid ""
+"Shopper Snapshot needs WooCommerce %s or later, active on this site, so it "
+"is not running."
+msgstr ""
+"Shopper Snapshot are nevoie de WooCommerce %s sau mai nou, activ pe acest "
+"site, așa că nu rulează."
 
 #: src/Privacy/Privacy.php:95
 msgid "Customer number"
 msgstr "Număr client"
 
-#: src/Privacy/Privacy.php:107
-#: templates/panel.php:44
+#: src/Privacy/Privacy.php:107 templates/panel.php:44
 msgid "Flag"
 msgstr "Marchează"
 
-#: src/Privacy/Privacy.php:108
-#: templates/panel.php:282
+#: src/Privacy/Privacy.php:108 templates/panel.php:282
 msgid "Watch"
 msgstr "Atenție"
 
-#: src/Privacy/Privacy.php:108
-#: src/Signals/Badges.php:55
+#: src/Privacy/Privacy.php:108 src/Signals/Badges.php:55
 #: templates/panel.php:286
 msgid "Trusted"
 msgstr "De încredere"
 
 #: src/Privacy/Privacy.php:122
-msgid "Customer Lens history"
-msgstr "Istoric Customer Lens"
+msgid "Shopper Snapshot history"
+msgstr "Istoric Shopper Snapshot"
 
 #. translators: %s: number of months.
 #: src/Privacy/Privacy.php:197
 #, php-format
-msgid "When you place an order, we keep a record of your earlier orders with us, matched by your email address, phone number and delivery address, together with their refunds, cancellations, failed payments and refused deliveries. Our staff use this record, only within our own systems, to prepare and confirm orders and to prevent fraud and repeatedly refused cash-on-delivery parcels. This is our legitimate interest under article 6(1)(f) of the GDPR. We keep these records for %s months and do not share them with anyone. You can ask us for a copy of this data, or for its erasure, at any time."
-msgstr "Când plasați o comandă, păstrăm o evidență a comenzilor dumneavoastră anterioare la noi, regăsite după adresa de e-mail, numărul de telefon și adresa de livrare, împreună cu rambursările, anulările, plățile eșuate și coletele refuzate aferente. Personalul nostru folosește această evidență, exclusiv în sistemele noastre, pentru a pregăti și confirma comenzile și pentru a preveni frauda și coletele cu plata ramburs refuzate în mod repetat. Acesta este interesul nostru legitim, conform articolului 6 alineatul (1) litera (f) din GDPR. Păstrăm aceste evidențe timp de %s luni și nu le transmitem nimănui. Ne puteți cere oricând o copie a acestor date sau ștergerea lor."
+msgid ""
+"When you place an order, we keep a record of your earlier orders with us, "
+"matched by your email address, phone number and delivery address, together "
+"with their refunds, cancellations, failed payments and refused deliveries. "
+"Our staff use this record, only within our own systems, to prepare and "
+"confirm orders and to prevent fraud and repeatedly refused cash-on-delivery "
+"parcels. This is our legitimate interest under article 6(1)(f) of the GDPR. "
+"We keep these records for %s months and do not share them with anyone. You "
+"can ask us for a copy of this data, or for its erasure, at any time."
+msgstr ""
+"Când plasați o comandă, păstrăm o evidență a comenzilor dumneavoastră "
+"anterioare la noi, regăsite după adresa de e-mail, numărul de telefon și "
+"adresa de livrare, împreună cu rambursările, anulările, plățile eșuate și "
+"coletele refuzate aferente. Personalul nostru folosește această evidență, "
+"exclusiv în sistemele noastre, pentru a pregăti și confirma comenzile și "
+"pentru a preveni frauda și coletele cu plata ramburs refuzate în mod "
+"repetat. Acesta este interesul nostru legitim, conform articolului 6 "
+"alineatul (1) litera (f) din GDPR. Păstrăm aceste evidențe timp de %s luni "
+"și nu le transmitem nimănui. Ne puteți cere oricând o copie a acestor date "
+"sau ștergerea lor."
 
 #: src/Privacy/Privacy.php:226
 msgid "Event"
 msgstr "Eveniment"
 
-#: src/Privacy/Privacy.php:230
-#: templates/panel.php:166
+#: src/Privacy/Privacy.php:230 templates/panel.php:166
 msgid "Date"
 msgstr "Data"
 
-#: src/Privacy/Privacy.php:237
-#: templates/panel.php:165
+#: src/Privacy/Privacy.php:237 templates/panel.php:165
 msgid "Order"
 msgstr "Comanda"
 
@@ -547,8 +610,12 @@ msgid "%sth order"
 msgstr "a %s-a comandă"
 
 #: templates/panel.php:22
-msgid "The customer's history appears once the order has an email address, phone number or delivery address."
-msgstr "Istoricul clientului apare după ce comanda are o adresă de e-mail, un număr de telefon sau o adresă de livrare."
+msgid ""
+"The customer's history appears once the order has an email address, phone "
+"number or delivery address."
+msgstr ""
+"Istoricul clientului apare după ce comanda are o adresă de e-mail, un număr "
+"de telefon sau o adresă de livrare."
 
 #. translators: 1: customer name, 2: customer number.
 #: templates/panel.php:36
@@ -572,16 +639,18 @@ msgstr "Anulează coletul refuzat"
 msgid "Mark refused delivery"
 msgstr "Marchează colet refuzat"
 
-#: templates/panel.php:50
-#: templates/panel.php:241
+#: templates/panel.php:50 templates/panel.php:241
 msgid "Add note"
 msgstr "Adaugă notiță"
 
 #. translators: 1: orders indexed so far, 2: all orders.
 #: templates/panel.php:60
 #, php-format
-msgid "Indexing past orders: %1$s of %2$s. This history may still be incomplete."
-msgstr "Se indexează comenzile anterioare: %1$s din %2$s. Istoricul poate fi încă incomplet."
+msgid ""
+"Indexing past orders: %1$s of %2$s. This history may still be incomplete."
+msgstr ""
+"Se indexează comenzile anterioare: %1$s din %2$s. Istoricul poate fi încă "
+"incomplet."
 
 #: templates/panel.php:69
 msgid "Signals"
@@ -731,8 +800,12 @@ msgid "What should staff know on the next order?"
 msgstr "Ce trebuie să știe echipa la următoarea comandă?"
 
 #: templates/panel.php:282
-msgid "Staff see a warning on every order from this customer. Checkout does not change."
-msgstr "Echipa vede o avertizare la fiecare comandă a acestui client. Finalizarea comenzii nu se schimbă."
+msgid ""
+"Staff see a warning on every order from this customer. Checkout does not "
+"change."
+msgstr ""
+"Echipa vede o avertizare la fiecare comandă a acestui client. Finalizarea "
+"comenzii nu se schimbă."
 
 #: templates/panel.php:286
 msgid "A known good customer: shown in green, whatever the counts say."

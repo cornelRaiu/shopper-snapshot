@@ -1,10 +1,10 @@
-/* Customer Lens: the order screen panel and the orders list column. Core admin colours only. */
+/* Shopper Snapshot: the order screen panel and the orders list column. Core admin colours only. */
 
-#customer-lens-panel {
+#shopper-snapshot-panel {
 	border-left: 4px solid #7f54b3;
 }
 
-#customer-lens-panel .inside {
+#shopper-snapshot-panel .inside {
 	margin: 0;
 	padding: 0;
 }
@@ -198,7 +198,7 @@
 	color: #646970;
 }
 
-#customer-lens-panel > .inside > .mwtcl > .mwtcl-empty {
+#shopper-snapshot-panel > .inside > .mwtcl > .mwtcl-empty {
 	padding: 12px;
 }
 
@@ -331,9 +331,9 @@
 	}
 }
 
-/* The Customer Lens column of the orders list. */
+/* The Shopper Snapshot column of the orders list. */
 
-.column-customer_lens {
+.column-shopper_snapshot {
 	width: 20%;
 }
 
@@ -341,7 +341,7 @@
 	border-color: #7f54b3;
 }
 
-.column-customer_lens .mwtcl-badge {
+.column-shopper_snapshot .mwtcl-badge {
 	margin: 0 4px 4px 0;
 	font-size: 11.5px;
 }

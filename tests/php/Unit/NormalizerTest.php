@@ -1,11 +1,11 @@
 <?php
 
-namespace CustomerLens\Tests\Unit;
+namespace ShopperSnapshot\Tests\Unit;
 
-use CustomerLens\Identity\AddressNormalizer;
-use CustomerLens\Identity\EmailNormalizer;
-use CustomerLens\Identity\NameKey;
-use CustomerLens\Identity\PhoneNormalizer;
+use ShopperSnapshot\Identity\AddressNormalizer;
+use ShopperSnapshot\Identity\EmailNormalizer;
+use ShopperSnapshot\Identity\NameKey;
+use ShopperSnapshot\Identity\PhoneNormalizer;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 final class NormalizerTest extends TestCase {

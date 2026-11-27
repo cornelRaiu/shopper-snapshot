@@ -1,8 +1,8 @@
 <?php
 
-namespace CustomerLens\Admin;
+namespace ShopperSnapshot\Admin;
 
-use CustomerLens\Plugin;
+use ShopperSnapshot\Plugin;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -12,8 +12,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class OrderPanel {
 
-	public const BOX_ID = 'customer-lens-panel';
-	public const HANDLE = 'customer-lens-admin';
+	public const BOX_ID = 'shopper-snapshot-panel';
+	public const HANDLE = 'shopper-snapshot-admin';
 
 	public static function add_hooks(): void {
 		// After WooCommerce adds its own boxes, at priority 30.
@@ -27,7 +27,7 @@ final class OrderPanel {
 
 	public static function add_box(): void {
 		if ( current_user_can( Plugin::capability() ) ) {
-			add_meta_box( self::BOX_ID, __( 'Customer Lens', 'customer-lens' ), [ self::class, 'render' ], self::screen_id(), 'normal', 'high' );
+			add_meta_box( self::BOX_ID, __( 'Shopper Snapshot', 'shopper-snapshot' ), [ self::class, 'render' ], self::screen_id(), 'normal', 'high' );
 		}
 	}
 
@@ -67,13 +67,13 @@ final class OrderPanel {
 					// Right below the order details, unless the user arranged the boxes themselves.
 					'moveUp' => ! get_user_option( 'meta-box-order_' . $screen->id ),
 					'i18n'   => [
-						'refused'    => __( 'Count a refused delivery for this order?', 'customer-lens' ),
-						'unrefused'  => __( 'Take back the refused delivery of this order?', 'customer-lens' ),
-						'merge'      => __( 'Merge the other customer into this one? Their orders, identities and notes move here. You can undo it for 30 days.', 'customer-lens' ),
-						'unmerge'    => __( 'Split the merged customer back out?', 'customer-lens' ),
-						'deleteNote' => __( 'Delete this note?', 'customer-lens' ),
-						'unflag'     => __( 'Remove the flag?', 'customer-lens' ),
-						'error'      => __( 'Customer Lens could not do that. Reload the page and try again.', 'customer-lens' ),
+						'refused'    => __( 'Count a refused delivery for this order?', 'shopper-snapshot' ),
+						'unrefused'  => __( 'Take back the refused delivery of this order?', 'shopper-snapshot' ),
+						'merge'      => __( 'Merge the other customer into this one? Their orders, identities and notes move here. You can undo it for 30 days.', 'shopper-snapshot' ),
+						'unmerge'    => __( 'Split the merged customer back out?', 'shopper-snapshot' ),
+						'deleteNote' => __( 'Delete this note?', 'shopper-snapshot' ),
+						'unflag'     => __( 'Remove the flag?', 'shopper-snapshot' ),
+						'error'      => __( 'Shopper Snapshot could not do that. Reload the page and try again.', 'shopper-snapshot' ),
 					],
 				]
 			) . ';',

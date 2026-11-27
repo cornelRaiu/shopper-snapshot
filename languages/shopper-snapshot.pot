@@ -2,62 +2,62 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Customer Lens – Customer History & Risk Signals for WooCommerce 1.0.0\n"
+"Project-Id-Version: Shopper Snapshot – Customer History & Risk Signals for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/git\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T03:21:06+00:00\n"
+"POT-Creation-Date: 2026-11-11T08:47:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: customer-lens\n"
+"X-Domain: shopper-snapshot\n"
 
 #. Plugin Name of the plugin
-#: customer-lens.php
-msgid "Customer Lens – Customer History & Risk Signals for WooCommerce"
+#: shopper-snapshot.php
+msgid "Shopper Snapshot – Customer History & Risk Signals for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: customer-lens.php
-msgid "https://customerlens.app/"
+#: shopper-snapshot.php
+msgid "https://www.master-webtools.com/plugins/shopper-snapshot/"
 msgstr ""
 
 #. Description of the plugin
-#: customer-lens.php
+#: shopper-snapshot.php
 msgid "Shows each customer's previous orders and risk signals on the WooCommerce order screen: refunds, cancellations, failed payments and refused deliveries, matched by email, phone and address."
 msgstr ""
 
 #. Author of the plugin
-#: customer-lens.php
+#: shopper-snapshot.php
 msgid "Cornel Raiu"
 msgstr ""
 
 #. Author URI of the plugin
-#: customer-lens.php
+#: shopper-snapshot.php
 msgid "https://www.cornelraiu.com/"
 msgstr ""
 
-#: customer-lens.php:44
-msgid "Customer Lens needs PHP 8.1 or later and WordPress 6.4 or later, so it is not running. Update PHP or WordPress to use it."
+#: shopper-snapshot.php:44
+msgid "Shopper Snapshot needs PHP 8.1 or later and WordPress 6.4 or later, so it is not running. Update PHP or WordPress to use it."
 msgstr ""
 
-#: customer-lens.php:45
-msgid "Customer Lens is missing its vendor folders, so it is not running. Run composer install, or reinstall the plugin from WordPress.org."
+#: shopper-snapshot.php:45
+msgid "Shopper Snapshot is missing its vendor folders, so it is not running. Run composer install, or reinstall the plugin from WordPress.org."
 msgstr ""
 
 #: src/Admin/OrderPanel.php:30
 #: src/Admin/OrdersList.php:70
 #: src/Admin/OrdersList.php:74
 #: src/Admin/OrdersList.php:191
-#: src/Admin/SettingsPage.php:32
+#: src/Admin/SettingsPage.php:35
 #: src/Privacy/Privacy.php:36
 #: src/Privacy/Privacy.php:46
 #: src/Privacy/Privacy.php:114
 #: src/Privacy/Privacy.php:204
 #: templates/panel.php:248
-msgid "Customer Lens"
+msgid "Shopper Snapshot"
 msgstr ""
 
 #: src/Admin/OrderPanel.php:70
@@ -85,7 +85,7 @@ msgid "Remove the flag?"
 msgstr ""
 
 #: src/Admin/OrderPanel.php:76
-msgid "Customer Lens could not do that. Reload the page and try again."
+msgid "Shopper Snapshot could not do that. Reload the page and try again."
 msgstr ""
 
 #: src/Admin/OrdersList.php:53
@@ -110,7 +110,7 @@ msgid "Not indexed yet"
 msgstr ""
 
 #: src/Admin/OrdersList.php:189
-msgid "Filter by Customer Lens signals"
+msgid "Filter by Shopper Snapshot signals"
 msgstr ""
 
 #: src/Admin/Panel.php:134
@@ -181,174 +181,174 @@ msgstr ""
 msgid "same %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:33
-#: src/Admin/SettingsPage.php:93
-msgid "Customer Lens settings"
+#: src/Admin/SettingsPage.php:36
+#: src/Admin/SettingsPage.php:96
+msgid "Shopper Snapshot settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:33
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:36
+#: src/Admin/SettingsPage.php:64
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:75
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:98
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:96
+#: src/Admin/SettingsPage.php:99
 msgid "General"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:100
 msgid "Privacy"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:106
+#: src/Admin/SettingsPage.php:109
 msgid "Badges"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:107
+#: src/Admin/SettingsPage.php:110
 msgid "Every signal is a count. A count turns into a yellow warning, or a red critical badge, from the number you set here. 0 keeps that badge grey."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:110
+#: src/Admin/SettingsPage.php:113
 msgid "Refunds"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:110
-#: src/Admin/SettingsPage.php:114
-#: src/Admin/SettingsPage.php:119
-#: src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:113
+#: src/Admin/SettingsPage.php:117
+#: src/Admin/SettingsPage.php:122
+#: src/Admin/SettingsPage.php:123
 msgid "warning from"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:112
+#: src/Admin/SettingsPage.php:115
 msgid "Refused deliveries"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:115
-#: src/Admin/SettingsPage.php:121
+#: src/Admin/SettingsPage.php:118
+#: src/Admin/SettingsPage.php:124
 msgid "critical from"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:119
+#: src/Admin/SettingsPage.php:122
 msgid "Cancelled orders"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:120
+#: src/Admin/SettingsPage.php:123
 msgid "Failed payments"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:121
+#: src/Admin/SettingsPage.php:124
 msgid "Chargebacks"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:124
+#: src/Admin/SettingsPage.php:127
 msgid "First orders"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:127
+#: src/Admin/SettingsPage.php:130
 msgid "Show \"First order\" as a warning"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:128
+#: src/Admin/SettingsPage.php:131
 msgid "Useful when first-time cash-on-delivery orders are the ones that get refused."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:133
+#: src/Admin/SettingsPage.php:136
 msgid "History"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:139
 msgid "Keep events for"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:142
 msgid "months"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:140
+#: src/Admin/SettingsPage.php:143
 msgid "Refunds, refused deliveries and other events older than this are deleted every night, and stop counting. Notes stay until the customer asks for erasure."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:145
+#: src/Admin/SettingsPage.php:148
 msgid "Privacy policy"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:146
-msgid "Customer Lens processes data your store already holds, for fulfilment and fraud prevention. Add a paragraph like this one to your privacy policy. It is also suggested under Settings > Privacy > Policy Guide."
+#: src/Admin/SettingsPage.php:149
+msgid "Shopper Snapshot processes data your store already holds, for fulfilment and fraud prevention. Add a paragraph like this one to your privacy policy. It is also suggested under Settings > Privacy > Policy Guide."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:154
 msgid "Copied"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:154
 msgid "Copy"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:155
+#: src/Admin/SettingsPage.php:158
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:158
+#: src/Admin/SettingsPage.php:161
 msgid "Data"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:161
-msgid "Remove all Customer Lens data when the plugin is deleted"
+#: src/Admin/SettingsPage.php:164
+msgid "Remove all Shopper Snapshot data when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:162
+#: src/Admin/SettingsPage.php:165
 msgid "Off by default, because flags, notes and refused deliveries cannot be rebuilt from your orders."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:181
+#: src/Admin/SettingsPage.php:184
 msgid "Order index"
 msgstr ""
 
 #. translators: 1: orders indexed so far, 2: all orders.
-#: src/Admin/SettingsPage.php:186
+#: src/Admin/SettingsPage.php:189
 #, php-format
 msgid "Indexing past orders: %1$s of %2$s."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:188
+#: src/Admin/SettingsPage.php:191
 msgid "There were no past orders to index. New orders are indexed as they come in."
 msgstr ""
 
 #. translators: 1: number of orders, 2: date.
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:194
 #, php-format
 msgid "All %1$s past orders were indexed on %2$s. New orders are indexed as they come in."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:193
+#: src/Admin/SettingsPage.php:196
 msgid "Past orders have not been indexed yet."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:200
+#: src/Admin/SettingsPage.php:203
 msgid "Indexing again goes through every order, newest first, in the background. Flags, notes and merges are kept."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:201
+#: src/Admin/SettingsPage.php:204
 msgid "Index all orders again"
 msgstr ""
 
 #. translators: 1: orders indexed so far, 2: all orders.
 #: src/Import/Importer.php:202
 #, php-format
-msgid "Customer Lens is indexing your orders: %1$s of %2$s. Until it finishes, order screens show part of each customer's history."
+msgid "Shopper Snapshot is indexing your orders: %1$s of %2$s. Until it finishes, order screens show part of each customer's history."
 msgstr ""
 
 #. translators: %s: minimum WooCommerce version, such as 8.2.
-#: src/Plugin.php:89
+#: src/Plugin.php:91
 #, php-format
-msgid "Customer Lens needs WooCommerce %s or later, active on this site, so it is not running."
+msgid "Shopper Snapshot needs WooCommerce %s or later, active on this site, so it is not running."
 msgstr ""
 
 #: src/Privacy/Privacy.php:95
@@ -372,7 +372,7 @@ msgid "Trusted"
 msgstr ""
 
 #: src/Privacy/Privacy.php:122
-msgid "Customer Lens history"
+msgid "Shopper Snapshot history"
 msgstr ""
 
 #. translators: %s: number of months.

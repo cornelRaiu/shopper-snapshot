@@ -1,12 +1,12 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Actions;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Identity\Identities;
-use CustomerLens\Identity\Merger;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Identity\Identities;
+use ShopperSnapshot\Identity\Merger;
 
 final class MergerTest extends TestCase {
 
@@ -62,7 +62,7 @@ final class MergerTest extends TestCase {
 		$event_id = Merger::merge( $this->customer_of( $a ), $this->customer_of( $b ), 1 );
 
 		global $wpdb;
-		$wpdb->update( \CustomerLens\Install\Schema::table( \CustomerLens\Install\Schema::EVENTS ), [ 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 31 * DAY_IN_SECONDS ) ], [ 'id' => $event_id ] );
+		$wpdb->update( \ShopperSnapshot\Install\Schema::table( \ShopperSnapshot\Install\Schema::EVENTS ), [ 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 31 * DAY_IN_SECONDS ) ], [ 'id' => $event_id ] );
 
 		$this->assertFalse( Merger::can_undo( Events::get( $event_id ) ) );
 	}

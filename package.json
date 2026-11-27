@@ -1,8 +1,8 @@
 {
-    "name": "customer-lens",
+    "name": "shopper-snapshot",
     "version": "1.0.0",
     "private": true,
-    "description": "Tools that render the WordPress.org assets of the Customer Lens plugin.",
+    "description": "Tools that render the WordPress.org assets of the Shopper Snapshot plugin.",
     "license": "GPL-3.0-or-later",
     "engines": {
         "node": ">=20"

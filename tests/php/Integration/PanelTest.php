@@ -1,12 +1,12 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Actions;
-use CustomerLens\Admin\OrdersList;
-use CustomerLens\Admin\Panel;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Rest\Routes;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Admin\OrdersList;
+use ShopperSnapshot\Admin\Panel;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Rest\Routes;
 use WC_Order;
 use WP_REST_Request;
 

@@ -2,19 +2,19 @@
 /**
  * Fills a demo store with made-up customers and orders: for screenshots, and to try the plugin.
  *
- * Never run it on a real store. It refuses to run unless CUSTOMER_LENS_DEMO=1 is set.
+ * Never run it on a real store. It refuses to run unless SHOPPER_SNAPSHOT_DEMO=1 is set.
  *
- * Usage: CUSTOMER_LENS_DEMO=1 wp eval-file bin/demo-data.php
+ * Usage: SHOPPER_SNAPSHOT_DEMO=1 wp eval-file bin/demo-data.php
  *
- * @package CustomerLens
+ * @package ShopperSnapshot
  */
 
-use CustomerLens\Actions;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Orders\OrderLinks;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Orders\OrderLinks;
 
-if ( '1' !== getenv( 'CUSTOMER_LENS_DEMO' ) ) {
-	WP_CLI::error( 'This adds made-up orders. Run it on a demo store only, with CUSTOMER_LENS_DEMO=1.' );
+if ( '1' !== getenv( 'SHOPPER_SNAPSHOT_DEMO' ) ) {
+	WP_CLI::error( 'This adds made-up orders. Run it on a demo store only, with SHOPPER_SNAPSHOT_DEMO=1.' );
 }
 
 mt_srand( 7 );
@@ -212,7 +212,7 @@ Actions::flag( $customer_of( $vlad ), Customers::FLAG_WATCH, 'Three refused parc
 // Backdate the activity, so the timeline reads like a real history: refusals a few days after each
 // order, the older note at the second refusal, the flag a month ago.
 global $wpdb;
-$events = CustomerLens\Install\Schema::table( CustomerLens\Install\Schema::EVENTS );
+$events = ShopperSnapshot\Install\Schema::table( ShopperSnapshot\Install\Schema::EVENTS );
 foreach ( $refused as $order_id ) {
 	$created = wc_get_order( $order_id )->get_date_created()->getTimestamp();
 	$wpdb->update( $events, [ 'created_at' => gmdate( 'Y-m-d H:i:s', $created + 3 * DAY_IN_SECONDS ) ], [ 'dedupe_key' => 'refused:' . $order_id ] );
@@ -223,4 +223,4 @@ Customers::update( $ioana_id, [ 'flagged_at' => gmdate( 'Y-m-d H:i:s', time() - 
 update_option( 'woocommerce_coming_soon', 'no' );
 
 WP_CLI::success( sprintf( 'Created %d orders. The order for the screenshots is #%d.', count( $specs ) + count( $today ), $hero->get_id() ) );
-update_option( 'customer_lens_demo_order', $hero->get_id() );
+update_option( 'shopper_snapshot_demo_order', $hero->get_id() );

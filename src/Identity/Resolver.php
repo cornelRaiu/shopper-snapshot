@@ -1,9 +1,9 @@
 <?php
 
-namespace CustomerLens\Identity;
+namespace ShopperSnapshot\Identity;
 
-use CustomerLens\Events\Events;
-use CustomerLens\Orders\OrderLinks;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Orders\OrderLinks;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;

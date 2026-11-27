@@ -3,7 +3,7 @@
  * The parts of WP-CLI the plugin calls, for PHPStan. php-stubs/wp-cli-stubs does not support the
  * WordPress 7 stubs yet.
  *
- * @package CustomerLens
+ * @package ShopperSnapshot
  */
 
 namespace {

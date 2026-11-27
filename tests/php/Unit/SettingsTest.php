@@ -1,8 +1,8 @@
 <?php
 
-namespace CustomerLens\Tests\Unit;
+namespace ShopperSnapshot\Tests\Unit;
 
-use CustomerLens\Settings;
+use ShopperSnapshot\Settings;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 final class SettingsTest extends TestCase {

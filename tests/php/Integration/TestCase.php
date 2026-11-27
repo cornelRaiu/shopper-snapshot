@@ -1,9 +1,9 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Signals\Signals;
 use WC_Order;
 use WP_UnitTestCase;
 

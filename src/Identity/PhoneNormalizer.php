@@ -1,10 +1,10 @@
 <?php
 
-namespace CustomerLens\Identity;
+namespace ShopperSnapshot\Identity;
 
-use CustomerLens\Vendor\libphonenumber\NumberParseException;
-use CustomerLens\Vendor\libphonenumber\PhoneNumberFormat;
-use CustomerLens\Vendor\libphonenumber\PhoneNumberUtil;
+use ShopperSnapshot\Vendor\libphonenumber\NumberParseException;
+use ShopperSnapshot\Vendor\libphonenumber\PhoneNumberFormat;
+use ShopperSnapshot\Vendor\libphonenumber\PhoneNumberUtil;
 
 defined( 'ABSPATH' ) || exit;
 

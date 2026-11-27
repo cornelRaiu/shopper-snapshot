@@ -1,17 +1,17 @@
 <?php
 
-namespace CustomerLens\Maintenance;
+namespace ShopperSnapshot\Maintenance;
 
-use CustomerLens\Actions;
-use CustomerLens\Db;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Import\Importer;
-use CustomerLens\Install\Schema;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Orders\OrderSync;
-use CustomerLens\Settings;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Db;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Orders\OrderSync;
+use ShopperSnapshot\Settings;
+use ShopperSnapshot\Signals\Signals;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,8 @@ final class Maintenance {
 	}
 
 	public static function schedule(): void {
-		if ( ! as_has_scheduled_action( self::DAILY_HOOK, [], Importer::GROUP ) ) {
+		// Any group: a site that ran an earlier build may have the job under an older group name.
+		if ( ! as_has_scheduled_action( self::DAILY_HOOK ) ) {
 			as_schedule_recurring_action( (int) strtotime( 'tomorrow 03:00' ), DAY_IN_SECONDS, self::DAILY_HOOK, [], Importer::GROUP );
 		}
 	}

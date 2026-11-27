@@ -1,14 +1,14 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Actions;
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\Customers;
-use CustomerLens\Install\Schema;
-use CustomerLens\Maintenance\Maintenance;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Settings;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Maintenance\Maintenance;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Settings;
 
 final class MaintenanceTest extends TestCase {
 

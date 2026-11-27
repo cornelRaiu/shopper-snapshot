@@ -1,10 +1,10 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Actions;
-use CustomerLens\Orders\OrderLinks;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Actions;
+use ShopperSnapshot\Orders\OrderLinks;
+use ShopperSnapshot\Signals\Signals;
 
 final class SignalsTest extends TestCase {
 

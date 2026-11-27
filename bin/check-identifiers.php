@@ -7,15 +7,15 @@
  * constant and referenced through that constant everywhere else.
  *
  * Also fails on unprefixed names of bundled libraries. Strauss copies them to vendor-prefixed/ under
- * CustomerLens\Vendor\, and the unprefixed names only resolve in development, through Strauss's aliases.
+ * ShopperSnapshot\Vendor\, and the unprefixed names only resolve in development, through Strauss's aliases.
  *
  * Usage: php bin/check-identifiers.php
  *
- * @package CustomerLens
+ * @package ShopperSnapshot
  */
 
 $root  = dirname( __DIR__ );
-$files = [ $root . '/customer-lens.php', $root . '/uninstall.php' ];
+$files = [ $root . '/shopper-snapshot.php', $root . '/uninstall.php' ];
 
 $iterator = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/src', FilesystemIterator::SKIP_DOTS ) );
 foreach ( $iterator as $file ) {
@@ -53,7 +53,7 @@ foreach ( $files as $path ) {
 
 		$is_name = T_NAME_QUALIFIED === $type || T_NAME_FULLY_QUALIFIED === $type || T_CONSTANT_ENCAPSED_STRING === $type;
 		if ( $is_name && preg_match( '#(?<!Vendor\\\\)\blibphonenumber\\\\#', $text ) ) {
-			$errors[] = "{$relative}:{$line} uses {$text}. Use the prefixed CustomerLens\\Vendor\\libphonenumber namespace.";
+			$errors[] = "{$relative}:{$line} uses {$text}. Use the prefixed ShopperSnapshot\\Vendor\\libphonenumber namespace.";
 			continue;
 		}
 

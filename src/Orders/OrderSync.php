@@ -1,11 +1,11 @@
 <?php
 
-namespace CustomerLens\Orders;
+namespace ShopperSnapshot\Orders;
 
-use CustomerLens\Events\Events;
-use CustomerLens\Identity\OrderIdentifiers;
-use CustomerLens\Identity\Resolver;
-use CustomerLens\Signals\Signals;
+use ShopperSnapshot\Events\Events;
+use ShopperSnapshot\Identity\OrderIdentifiers;
+use ShopperSnapshot\Identity\Resolver;
+use ShopperSnapshot\Signals\Signals;
 use WC_Order;
 use WC_Order_Refund;
 

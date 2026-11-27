@@ -1,10 +1,10 @@
 <?php
 
-namespace CustomerLens\Tests\Integration;
+namespace ShopperSnapshot\Tests\Integration;
 
-use CustomerLens\Import\Importer;
-use CustomerLens\Install\Schema;
-use CustomerLens\Orders\OrderSync;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Install\Schema;
+use ShopperSnapshot\Orders\OrderSync;
 use WC_Order;
 
 final class ImporterTest extends TestCase {

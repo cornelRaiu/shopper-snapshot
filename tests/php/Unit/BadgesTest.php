@@ -1,10 +1,10 @@
 <?php
 
-namespace CustomerLens\Tests\Unit;
+namespace ShopperSnapshot\Tests\Unit;
 
-use CustomerLens\Identity\Customers;
-use CustomerLens\Settings;
-use CustomerLens\Signals\Badges;
+use ShopperSnapshot\Identity\Customers;
+use ShopperSnapshot\Settings;
+use ShopperSnapshot\Signals\Badges;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 final class BadgesTest extends TestCase {

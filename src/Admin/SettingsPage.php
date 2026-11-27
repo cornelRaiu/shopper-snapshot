@@ -1,20 +1,20 @@
 <?php
 
-namespace CustomerLens\Admin;
+namespace ShopperSnapshot\Admin;
 
-use CustomerLens\Import\Importer;
-use CustomerLens\Plugin;
-use CustomerLens\Privacy\Privacy;
-use CustomerLens\Settings;
+use ShopperSnapshot\Import\Importer;
+use ShopperSnapshot\Plugin;
+use ShopperSnapshot\Privacy\Privacy;
+use ShopperSnapshot\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Customer Lens > Settings: badge thresholds and retention, the order index, and privacy.
+ * Shopper Snapshot > Settings: badge thresholds and retention, the order index, and privacy.
  */
 final class SettingsPage {
 
-	public const SLUG           = 'customer-lens';
+	public const SLUG           = 'shopper-snapshot';
 	public const REINDEX_ACTION = 'mwtcl_reindex';
 
 	/** The policy text is offered in these languages, besides the site's own, each named in its own language. */
@@ -32,8 +32,8 @@ final class SettingsPage {
 	}
 
 	public static function menu(): void {
-		add_menu_page( __( 'Customer Lens', 'customer-lens' ), __( 'Customer Lens', 'customer-lens' ), Plugin::capability(), self::SLUG, [ self::class, 'render' ], self::menu_icon(), 56 );
-		add_submenu_page( self::SLUG, __( 'Customer Lens settings', 'customer-lens' ), __( 'Settings', 'customer-lens' ), Plugin::capability(), self::SLUG, [ self::class, 'render' ] );
+		add_menu_page( __( 'Shopper Snapshot', 'shopper-snapshot' ), __( 'Shopper Snapshot', 'shopper-snapshot' ), Plugin::capability(), self::SLUG, [ self::class, 'render' ], self::menu_icon(), 56 );
+		add_submenu_page( self::SLUG, __( 'Shopper Snapshot settings', 'shopper-snapshot' ), __( 'Settings', 'shopper-snapshot' ), Plugin::capability(), self::SLUG, [ self::class, 'render' ] );
 	}
 
 	public static function register(): void {
@@ -54,14 +54,14 @@ final class SettingsPage {
 	public static function enqueue( $hook ): void {
 		if ( 'toplevel_page_' . self::SLUG === $hook ) {
 			wp_enqueue_style( OrderPanel::HANDLE, Plugin::url( 'assets/css/admin.css' ), [], Plugin::VERSION );
-			wp_enqueue_script( 'customer-lens-settings', Plugin::url( 'assets/js/settings.js' ), [], Plugin::VERSION, true );
+			wp_enqueue_script( 'shopper-snapshot-settings', Plugin::url( 'assets/js/settings.js' ), [], Plugin::VERSION, true );
 		}
 	}
 
 	/** @param string[] $links */
 	public static function action_links( $links ): array {
 		$links = (array) $links;
-		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( self::url() ), esc_html__( 'Settings', 'customer-lens' ) ) );
+		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( self::url() ), esc_html__( 'Settings', 'shopper-snapshot' ) ) );
 
 		return $links;
 	}
@@ -72,7 +72,7 @@ final class SettingsPage {
 
 	public static function reindex(): void {
 		if ( ! current_user_can( Plugin::capability() ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'customer-lens' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'shopper-snapshot' ), 403 );
 		}
 		check_admin_referer( self::REINDEX_ACTION );
 
@@ -93,11 +93,11 @@ final class SettingsPage {
 		$name     = Settings::OPTION;
 		?>
 		<div class="wrap mwtcl-settings">
-			<h1><?php esc_html_e( 'Customer Lens settings', 'customer-lens' ); ?></h1>
+			<h1><?php esc_html_e( 'Shopper Snapshot settings', 'shopper-snapshot' ); ?></h1>
 
-			<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Settings sections', 'customer-lens' ); ?>">
-				<a href="<?php echo esc_url( self::url() ); ?>" class="nav-tab <?php echo 'general' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General', 'customer-lens' ); ?></a>
-				<a href="<?php echo esc_url( self::url( 'privacy' ) ); ?>" class="nav-tab <?php echo 'privacy' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Privacy', 'customer-lens' ); ?></a>
+			<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Settings sections', 'shopper-snapshot' ); ?>">
+				<a href="<?php echo esc_url( self::url() ); ?>" class="nav-tab <?php echo 'general' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General', 'shopper-snapshot' ); ?></a>
+				<a href="<?php echo esc_url( self::url( 'privacy' ) ); ?>" class="nav-tab <?php echo 'privacy' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Privacy', 'shopper-snapshot' ); ?></a>
 			</nav>
 
 			<?php settings_errors(); ?>
@@ -106,63 +106,63 @@ final class SettingsPage {
 				<?php settings_fields( Settings::OPTION ); ?>
 
 				<?php if ( 'general' === $tab ) : ?>
-					<h2><?php esc_html_e( 'Badges', 'customer-lens' ); ?></h2>
-					<p><?php esc_html_e( 'Every signal is a count. A count turns into a yellow warning, or a red critical badge, from the number you set here. 0 keeps that badge grey.', 'customer-lens' ); ?></p>
+					<h2><?php esc_html_e( 'Badges', 'shopper-snapshot' ); ?></h2>
+					<p><?php esc_html_e( 'Every signal is a count. A count turns into a yellow warning, or a red critical badge, from the number you set here. 0 keeps that badge grey.', 'shopper-snapshot' ); ?></p>
 					<table class="form-table" role="presentation">
 						<?php
-						self::number_row( __( 'Refunds', 'customer-lens' ), [ 'refunds_warning' => __( 'warning from', 'customer-lens' ) ], $settings );
+						self::number_row( __( 'Refunds', 'shopper-snapshot' ), [ 'refunds_warning' => __( 'warning from', 'shopper-snapshot' ) ], $settings );
 						self::number_row(
-							__( 'Refused deliveries', 'customer-lens' ),
+							__( 'Refused deliveries', 'shopper-snapshot' ),
 							[
-								'refused_warning'  => __( 'warning from', 'customer-lens' ),
-								'refused_critical' => __( 'critical from', 'customer-lens' ),
+								'refused_warning'  => __( 'warning from', 'shopper-snapshot' ),
+								'refused_critical' => __( 'critical from', 'shopper-snapshot' ),
 							],
 							$settings
 						);
-						self::number_row( __( 'Cancelled orders', 'customer-lens' ), [ 'cancels_warning' => __( 'warning from', 'customer-lens' ) ], $settings );
-						self::number_row( __( 'Failed payments', 'customer-lens' ), [ 'failed_warning' => __( 'warning from', 'customer-lens' ) ], $settings );
-						self::number_row( __( 'Chargebacks', 'customer-lens' ), [ 'chargebacks_critical' => __( 'critical from', 'customer-lens' ) ], $settings );
+						self::number_row( __( 'Cancelled orders', 'shopper-snapshot' ), [ 'cancels_warning' => __( 'warning from', 'shopper-snapshot' ) ], $settings );
+						self::number_row( __( 'Failed payments', 'shopper-snapshot' ), [ 'failed_warning' => __( 'warning from', 'shopper-snapshot' ) ], $settings );
+						self::number_row( __( 'Chargebacks', 'shopper-snapshot' ), [ 'chargebacks_critical' => __( 'critical from', 'shopper-snapshot' ) ], $settings );
 						?>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'First orders', 'customer-lens' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'First orders', 'shopper-snapshot' ); ?></th>
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( $name ); ?>[first_order_warning]" value="0">
-								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[first_order_warning]" value="1" <?php checked( $settings['first_order_warning'] ); ?>> <?php esc_html_e( 'Show "First order" as a warning', 'customer-lens' ); ?></label>
-								<p class="description"><?php esc_html_e( 'Useful when first-time cash-on-delivery orders are the ones that get refused.', 'customer-lens' ); ?></p>
+								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[first_order_warning]" value="1" <?php checked( $settings['first_order_warning'] ); ?>> <?php esc_html_e( 'Show "First order" as a warning', 'shopper-snapshot' ); ?></label>
+								<p class="description"><?php esc_html_e( 'Useful when first-time cash-on-delivery orders are the ones that get refused.', 'shopper-snapshot' ); ?></p>
 							</td>
 						</tr>
 					</table>
 
-					<h2><?php esc_html_e( 'History', 'customer-lens' ); ?></h2>
+					<h2><?php esc_html_e( 'History', 'shopper-snapshot' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><label for="mwtcl-retention"><?php esc_html_e( 'Keep events for', 'customer-lens' ); ?></label></th>
+							<th scope="row"><label for="mwtcl-retention"><?php esc_html_e( 'Keep events for', 'shopper-snapshot' ); ?></label></th>
 							<td>
 								<input type="number" id="mwtcl-retention" class="small-text" name="<?php echo esc_attr( $name ); ?>[retention_months]" min="<?php echo esc_attr( (string) Settings::RETENTION_MIN ); ?>" max="<?php echo esc_attr( (string) Settings::RETENTION_MAX ); ?>" value="<?php echo esc_attr( (string) $settings['retention_months'] ); ?>">
-								<?php esc_html_e( 'months', 'customer-lens' ); ?>
-								<p class="description"><?php esc_html_e( 'Refunds, refused deliveries and other events older than this are deleted every night, and stop counting. Notes stay until the customer asks for erasure.', 'customer-lens' ); ?></p>
+								<?php esc_html_e( 'months', 'shopper-snapshot' ); ?>
+								<p class="description"><?php esc_html_e( 'Refunds, refused deliveries and other events older than this are deleted every night, and stop counting. Notes stay until the customer asks for erasure.', 'shopper-snapshot' ); ?></p>
 							</td>
 						</tr>
 					</table>
 				<?php else : ?>
-					<h2><?php esc_html_e( 'Privacy policy', 'customer-lens' ); ?></h2>
-					<p><?php esc_html_e( 'Customer Lens processes data your store already holds, for fulfilment and fraud prevention. Add a paragraph like this one to your privacy policy. It is also suggested under Settings > Privacy > Policy Guide.', 'customer-lens' ); ?></p>
+					<h2><?php esc_html_e( 'Privacy policy', 'shopper-snapshot' ); ?></h2>
+					<p><?php esc_html_e( 'Shopper Snapshot processes data your store already holds, for fulfilment and fraud prevention. Add a paragraph like this one to your privacy policy. It is also suggested under Settings > Privacy > Policy Guide.', 'shopper-snapshot' ); ?></p>
 					<?php foreach ( self::policy_texts() as $locale => $text ) : ?>
 						<div class="mwtcl-policy">
 							<label for="mwtcl-policy-<?php echo esc_attr( $locale ); ?>"><strong><?php echo esc_html( self::POLICY_LOCALES[ $locale ] ?? $locale ); ?></strong></label>
 							<textarea id="mwtcl-policy-<?php echo esc_attr( $locale ); ?>" class="large-text" rows="8" readonly><?php echo esc_textarea( $text ); ?></textarea>
-							<button type="button" class="button" data-mwtcl-copy="mwtcl-policy-<?php echo esc_attr( $locale ); ?>" data-copied="<?php esc_attr_e( 'Copied', 'customer-lens' ); ?>"><?php esc_html_e( 'Copy', 'customer-lens' ); ?></button>
+							<button type="button" class="button" data-mwtcl-copy="mwtcl-policy-<?php echo esc_attr( $locale ); ?>" data-copied="<?php esc_attr_e( 'Copied', 'shopper-snapshot' ); ?>"><?php esc_html_e( 'Copy', 'shopper-snapshot' ); ?></button>
 						</div>
 					<?php endforeach; ?>
 
-					<h2><?php esc_html_e( 'Uninstall', 'customer-lens' ); ?></h2>
+					<h2><?php esc_html_e( 'Uninstall', 'shopper-snapshot' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Data', 'customer-lens' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Data', 'shopper-snapshot' ); ?></th>
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( $name ); ?>[delete_data]" value="0">
-								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[delete_data]" value="1" <?php checked( $settings['delete_data'] ); ?>> <?php esc_html_e( 'Remove all Customer Lens data when the plugin is deleted', 'customer-lens' ); ?></label>
-								<p class="description"><?php esc_html_e( 'Off by default, because flags, notes and refused deliveries cannot be rebuilt from your orders.', 'customer-lens' ); ?></p>
+								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[delete_data]" value="1" <?php checked( $settings['delete_data'] ); ?>> <?php esc_html_e( 'Remove all Shopper Snapshot data when the plugin is deleted', 'shopper-snapshot' ); ?></label>
+								<p class="description"><?php esc_html_e( 'Off by default, because flags, notes and refused deliveries cannot be rebuilt from your orders.', 'shopper-snapshot' ); ?></p>
 							</td>
 						</tr>
 					</table>
@@ -181,27 +181,27 @@ final class SettingsPage {
 	private static function render_index(): void {
 		$state = Importer::state();
 		?>
-		<h2><?php esc_html_e( 'Order index', 'customer-lens' ); ?></h2>
+		<h2><?php esc_html_e( 'Order index', 'shopper-snapshot' ); ?></h2>
 		<p>
 			<?php
 			if ( Importer::RUNNING === $state['status'] ) {
 				/* translators: 1: orders indexed so far, 2: all orders. */
-				echo esc_html( sprintf( __( 'Indexing past orders: %1$s of %2$s.', 'customer-lens' ), number_format_i18n( (int) $state['done'] ), number_format_i18n( (int) $state['total'] ) ) );
+				echo esc_html( sprintf( __( 'Indexing past orders: %1$s of %2$s.', 'shopper-snapshot' ), number_format_i18n( (int) $state['done'] ), number_format_i18n( (int) $state['total'] ) ) );
 			} elseif ( Importer::DONE === $state['status'] && 0 === (int) $state['total'] ) {
-				esc_html_e( 'There were no past orders to index. New orders are indexed as they come in.', 'customer-lens' );
+				esc_html_e( 'There were no past orders to index. New orders are indexed as they come in.', 'shopper-snapshot' );
 			} elseif ( Importer::DONE === $state['status'] ) {
 				/* translators: 1: number of orders, 2: date. */
-				echo esc_html( sprintf( __( 'All %1$s past orders were indexed on %2$s. New orders are indexed as they come in.', 'customer-lens' ), number_format_i18n( (int) $state['total'] ), wp_date( (string) get_option( 'date_format' ), (int) $state['finished'] ) ) );
+				echo esc_html( sprintf( __( 'All %1$s past orders were indexed on %2$s. New orders are indexed as they come in.', 'shopper-snapshot' ), number_format_i18n( (int) $state['total'] ), wp_date( (string) get_option( 'date_format' ), (int) $state['finished'] ) ) );
 			} else {
-				esc_html_e( 'Past orders have not been indexed yet.', 'customer-lens' );
+				esc_html_e( 'Past orders have not been indexed yet.', 'shopper-snapshot' );
 			}
 			?>
 		</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( self::REINDEX_ACTION ); ?>">
 			<?php wp_nonce_field( self::REINDEX_ACTION ); ?>
-			<p class="description"><?php esc_html_e( 'Indexing again goes through every order, newest first, in the background. Flags, notes and merges are kept.', 'customer-lens' ); ?></p>
-			<?php submit_button( __( 'Index all orders again', 'customer-lens' ), 'secondary', 'submit', false ); ?>
+			<p class="description"><?php esc_html_e( 'Indexing again goes through every order, newest first, in the background. Flags, notes and merges are kept.', 'shopper-snapshot' ); ?></p>
+			<?php submit_button( __( 'Index all orders again', 'shopper-snapshot' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<?php
 	}
@@ -246,14 +246,14 @@ final class SettingsPage {
 				continue;
 			}
 
-			unload_textdomain( 'customer-lens', true );
-			$file = dirname( Plugin::file() ) . '/languages/customer-lens-' . $locale . '.mo';
-			if ( 'en_US' === $locale || load_textdomain( 'customer-lens', $file, $locale ) ) {
+			unload_textdomain( 'shopper-snapshot', true );
+			$file = dirname( Plugin::file() ) . '/languages/shopper-snapshot-' . $locale . '.mo';
+			if ( 'en_US' === $locale || load_textdomain( 'shopper-snapshot', $file, $locale ) ) {
 				$texts[ $locale ] = Privacy::policy_text();
 			}
 		}
 
-		unload_textdomain( 'customer-lens', true );
+		unload_textdomain( 'shopper-snapshot', true );
 		Plugin::load_textdomain();
 
 		return array_unique( $texts );
